@@ -96,7 +96,7 @@ For the cartridge and the magazines we have looked at the bytes, not run them.
 
 ## Checked
 
-- All four events, from start to finish, **with the keys alone**.
+- All four events, from start to finish, **with the keys alone**. To skip the earlier ones, the option to practise one event was set in memory, not on the menu.
 - The hang on the descent, the slow crash, the fall, the food bag, the pause, the table of times and going back to the first event.
 - That nothing sounds during the races, and what is gained by fixing the colour check.
 - The loading screen, dot by dot against what the game paints.

@@ -96,7 +96,7 @@ Lo del cartucho y las revistas está visto en sus bytes, no ejecutado.
 
 ## Comprobado
 
-- Las cuatro pruebas, de la salida a la meta, **solo con las teclas**.
+- Las cuatro pruebas, de la salida a la meta, **solo con las teclas**. Para no pasar por las anteriores, la opción de practicar una prueba se puso en la memoria, no en el menú.
 - El cuelgue de la bajada, el choque lento, la caída, la bolsa, la pausa, la tabla de tiempos y la vuelta a la primera prueba.
 - Que en las carreras no suena nada, y lo que se gana corrigiendo el color.
 - La pantalla de carga, punto a punto contra lo que pinta el juego.
