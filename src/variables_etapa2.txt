@@ -1,0 +1,43 @@
+1000 el mando, 0 teclado y 1 joystick
+1001 la prueba elegida, 0 la etapa completa
+100e cuantos jugadores hay
+100f el jugador al que le toca
+1010 los tiempos que pasan de una etapa a otra
+114a un sonido que nadie toca
+1162 si la vista esta hecha
+16a4 la pila, mientras se copia con ella
+1746 si los relojes estan en marcha
+1747 el reloj parcial
+1750 el reloj total
+1803 la semilla del azar
+1cfa la carretera corrida que toca
+1d8d la altura de la carretera
+1d8e el sitio en el recorrido
+1d90 el sitio en el recorrido, con decimales
+2e19 la figura del ciclista
+2e1a su linea y su columna
+2e3b la inclinacion de la cuesta
+2e3c la marcha
+2e3d el ritmo del pedaleo
+2e3f las pedaladas de estos diez cuadros
+2e40 los mandos del cuadro anterior
+2e41 la cuenta de los diez cuadros
+2e42 la velocidad, con decimales
+2e43 la velocidad
+2e44 la cuenta de los pedales
+3061 si sigue pulsada la tecla de la marcha
+3062 la cifra de la marcha
+30b6 la energia
+30b7 la energia, byte alto
+30db que valor ensenia la barra
+30dd el sitio de la barra
+30df sus casillas y lo que vale la ultima
+32d4 la cuenta del parpadeo del punto
+32f1 la linea del punto en el perfil
+32f2 la linea del punto, byte alto
+32f3 la columna del punto
+3362 lo que falta para el cronometro
+3363 la columna del cronometro
+34cf el nombre del que corre
+350d los tiempos de los cinco
+fff0 el numero de etapa que se ha leido

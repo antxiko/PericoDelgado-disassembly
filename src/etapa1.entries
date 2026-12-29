@@ -1,0 +1,7 @@
+0x1060  # jp del que lee las etapas
+0x1085  # se copia a 0xFF00 y se ejecuta alli
+0x110C  # la interrupcion, puesta en 0x0038
+0x6F72  # jp (iy) al acabar una casilla
+0x6FAC  # jp (iy) al acabar una casilla
+0x6FD0  # jp (ix) de 0x6F9A: ix lo pone 0x70CC
+0x704A  # jp (ix): la casilla del reves

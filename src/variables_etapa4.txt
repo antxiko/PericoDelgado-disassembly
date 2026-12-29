@@ -1,0 +1,38 @@
+1000 el mando, 0 teclado y 1 joystick
+1001 la prueba elegida, 0 la etapa completa
+100e cuantos jugadores hay
+100f el jugador al que le toca
+1010 los tiempos que pasan de una etapa a otra
+114a un sonido que nadie toca
+114d un sonido que nadie toca
+114e un sonido que nadie toca
+163b si los relojes estan en marcha
+163c el reloj parcial
+1646 el reloj total
+1700 la semilla del azar
+19be que valor ensenia la barra
+19c0 el sitio de la barra
+19c2 sus casillas y lo que vale la ultima
+1a67 el ritmo de las pulsaciones
+1a69 las pulsaciones de estos diez cuadros
+1a6a el fuego en el cuadro anterior
+1a6b la cuenta de los diez cuadros
+1c17 la columna del corredor en la pantalla
+1c18 la velocidad del corredor
+1c4e cuantas figuras hay apuntadas
+1d87 la cuenta de la caida
+1d88 que mandos valen, segun las aceras
+23ac el nombre del que corre
+23ea los tiempos de los cinco
+324f la cuenta del parpadeo del mapa
+341d la cuenta de la meta
+3469 la cifra de la posicion
+8e74 la columna de la vista en el mapa
+8e75 la columna, byte alto
+8e76 la linea del corredor en el mapa, con decimales
+8e77 la linea del corredor en el mapa
+8e7a la columna de la vista en la vuelta siguiente
+8e7d la linea en la vuelta siguiente
+8e7f la esquina de la vista
+8e8e si la vista esta hecha
+fff0 el numero de etapa que se ha leido

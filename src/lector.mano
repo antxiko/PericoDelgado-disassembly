@@ -1,0 +1,7 @@
+# Perico Delgado Maillot Amarillo, lector: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.py y work/gen.py)
+L 0x0562 lee_un_bloque La LD-BYTES del Spectrum con los puertos del MSX, para las etapas; con acarreo si el bloque esta bien
+L 0x0578 espera_el_tono Hasta encontrar un pitido de cabecera
+L 0x05B1 un_byte_leido El primero es la marca; los demas van a la memoria
+L 0x05E4 mide_una_onda Dos cambios de la senial
+L 0x05E8 espera_un_cambio B cuenta lo que tarda; sin acarreo si no llega
+D 0x061A 0x061C suelto_061A Dos bytes que nadie usa

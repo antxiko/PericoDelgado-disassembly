@@ -1,0 +1,3 @@
+0x1060  # jp del que lee las etapas
+0x1085  # se copia a 0xFF00 y se ejecuta alli
+0x110C  # la interrupcion, puesta en 0x0038

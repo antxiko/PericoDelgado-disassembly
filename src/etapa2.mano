@@ -1,0 +1,189 @@
+# Perico Delgado Maillot Amarillo, etapa2: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.py y work/gen.py)
+L 0x1060 entra Aqui salta el que lee la cinta
+L 0x1063 pide_la_cinta Pide que pongas la cinta en marcha y se muda a 0xFF00 para leer encima de si mismo
+L 0x1085 lee_la_etapa Se ejecuta en 0xFF00: busca el numero de la etapa y lee sus dos bloques en 0x1060 y 0x5060
+L 0x10F9 pon_la_interrupcion En 0x0038
+L 0x110C interrupcion Los relojes, el pedaleo y la figura
+L 0x1146 valor_al_registro_7 El color del borde
+L 0x114F ensenia_si_toca Si la vista nueva esta lista, a la pantalla
+L 0x1171 casilla_a_vram De la linea B y la columna C, en puntos, a HL
+L 0x118A sitio_en_la_vista De la linea B y la columna C a su byte en la copia, de 32 bytes por linea
+L 0x119B ensenia_un_dibujo D filas de E casillas, de la memoria a la VRAM
+L 0x11C1 escribe_en_grande Cifras de 8 por 16, hasta un 0xFF
+L 0x11EC mira_el_mando Un bit por direccion: derecha, izquierda, abajo, arriba, fuego y pausa
+L 0x11F5 mira_el_teclado Las cinco teclas elegidas
+L 0x11FD mira_las_cinco B parejas de fila y bit
+L 0x1211 mira_la_pausa La sexta tecla
+L 0x121E mira_una_tecla Z si esta pulsada
+L 0x1229 mira_el_joystick El registro 14 del PSG, con los bits en el mismo orden que las teclas
+L 0x125D espera_una_tecla Cualquiera
+L 0x1263 espera_que_suelten Todas
+L 0x1269 una_fila_del_teclado La fila A, entera
+L 0x1278 hay_alguna_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x147D pantalla_de_un_color Borra los puntos y pone el color A
+L 0x149B quita_los_sprites Para el VDP en el primero que toque
+L 0x14A1 pinta_el_paisaje Veinticuatro lineas de una tira de montanias, sin bucle
+L 0x15F7 copia_corrida Copia un dibujo y lo corre a la derecha, una vez por cada paso
+L 0x161D pinta_al_ciclista 48 por 48 puntos, con su mascara
+L 0x166F pinta_una_figura De C bytes por B lineas, con su mascara
+L 0x16A6 mueve_los_relojes El parcial y el total, si la carrera esta en marcha
+L 0x16C2 un_reloj Cincuenta cuadros, un segundo; las cifras son letras
+L 0x1759 deshace_la_pantalla Apaga casillas al azar y luego las que queden
+L 0x17BD apaga_una_casilla Negro sobre negro
+L 0x17DB color_de_una_casilla El que tiene ahora en la VRAM
+L 0x17F4 al_azar Con el registro R
+L 0x1805 una_letra Sus ocho puntos y su color
+L 0x183A escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x1868 escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x1886 colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x18AD prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x18BE manda_los_registros Los ocho del VDP
+L 0x18D9 borra_los_puntos Los 16 KB
+L 0x18E3 llena_los_colores Todos con el valor de B
+L 0x18F6 llena_los_nombres Por columnas de ocho casillas: asi un dibujo se manda seguido de arriba abajo
+L 0x190F enciende_la_pantalla El registro 1
+L 0x191A llena_la_vram BC bytes con el valor de A
+L 0x192A un_byte_a_vram A, en HL
+L 0x1934 un_byte_de_la_vram El de HL
+L 0x193E copia_a_vram BC bytes de HL a DE
+L 0x1961 apunta_para_escribir HL, la direccion de la VRAM
+L 0x196E apunta_para_leer HL, la direccion de la VRAM
+L 0x1986 color_del_msx El color del Spectrum que hay en A, traducido
+L 0x1A9B la_pausa ESPACIO empieza la etapa otra vez; las demas teclas siguen
+L 0x1B1D ensenia_la_subida El ciclista, el cronometro si toca, y la vista a la VRAM
+L 0x1B60 una_columna_de_puntos Ocho lineas por casilla; los colores no cambian
+L 0x1B9F prepara_la_etapa Hace las tres copias corridas de la carretera
+L 0x1BDD desde_el_primer_jugador Con los tiempos que traian
+L 0x1BED le_toca_a_uno Su nombre, el marcador y la carretera
+L 0x1C1B vuelta_de_la_subida Los mandos; con la sexta tecla, la pausa
+L 0x1C23 mueve_y_pinta Lo que se hace en cada vuelta
+L 0x1C41 pinta_el_fondo Las montanias, por tiras
+L 0x1C66 pinta_la_cuesta Siete tramos de la carretera, con su altura
+L 0x1D31 suma_un_tramo Un dibujo de 40 por 16 puntos, encima de lo que hay
+L 0x1D63 desnivel_del_tramo Lo que sube o baja
+L 0x1D70 tramo_del_recorrido DE, el tramo en el que esta X
+L 0x2D7C como_esta_la_cuesta Compara las dos ruedas y elige una de las ocho inclinaciones
+L 0x2E1C altura_en_un_punto Del tramo, lo que mide en esa columna
+L 0x2E4D avanza Con la marcha, el pedaleo y la cuesta
+L 0x2FFD cuenta_las_pedaladas Cada vez que cambian izquierda o derecha; cada diez cuadros hace la media
+L 0x302A cambia_de_marcha Arriba o abajo, de 0 a 9
+L 0x3064 cansancio Segun el pedaleo y la marcha; a cero, deja de pedalear
+L 0x30B8 barra_de_la_velocidad Siete casillas
+L 0x30D3 pinta_una_barra Siete casillas
+L 0x30E1 una_barra De la ultima casilla a la primera
+L 0x3110 trozo_de_la_barra Una casilla, de vacia a llena en cinco pasos
+L 0x3158 pinta_el_marcador Las montanias, los letreros, el perfil y los pedales
+L 0x31EC sube_en_el_perfil El punto que se mueve por el dibujo del recorrido
+L 0x3233 pon_el_punto La mitad de las vueltas, de otro color
+L 0x3240 sprites_del_punto Dos sprites, uno encima del otro
+L 0x3252 pon_un_sprite Uno solo, y corta la lista detras
+L 0x32F4 mira_la_meta Al llegar arriba acerca el cronometro y para los relojes
+L 0x3315 acaba_la_etapa Guarda el tiempo y pasa al jugador siguiente
+L 0x3352 tiempo_de_un_jugador DE, donde esta el del jugador A
+L 0x33A5 parpadea_hasta_una_tecla El tiempo y los letreros
+L 0x3402 espera_o_tecla Medio segundo; con una tecla, sale tambien de la que llama
+L 0x3415 inventa_los_demas Un tiempo de la tabla al azar para cada sitio libre
+L 0x3477 a_la_etapa_siguiente Guarda los tiempos donde la cinta no los pisa
+L 0x3485 dice_quien_corre PRIMER, SEGUNDO... y carga su tiempo total
+C 0x1077 el lector se muda antes de leer: la etapa cae encima de este programa
+C 0x1092 mal leido: vuelve a buscar el numero
+C 0x109B los primeros 16 KB, encima del menu
+C 0x10AA y lo que quede: cada etapa mide lo suyo
+C 0x114F lo pone a 1 la vuelta de la carrera cuando acaba de pintar
+C 0x122F los dos bits altos a uno: el conector, de salida
+C 0x16C2 cuadros, no centesimas: cincuenta por segundo
+C 0x16CA cincuenta: ha pasado un segundo
+C 0x16D2 los segundos en total, que nadie llega a comparar
+C 0x2E96 0x3B, el tope de la tabla de avances
+C 0x2EAC en la linea de meta empieza a frenar
+C 0x2EB5 la mitad de avance
+C 0x2EC9 veintiocho vueltas hasta cerrar
+C 0x2ED3 la mitad: el sitio va de dos en dos
+C 0x3006 izquierda y derecha valen lo mismo
+C 0x3017 cada diez cuadros
+C 0x3026 la media con el ritmo de antes
+C 0x3067 el ritmo, por dos
+C 0x3069 por cuatro
+C 0x306A por ocho
+C 0x306B y por diez: diez marchas por fila
+C 0x307B con el bit 7, gasta; si no, descansa
+C 0x3088 como mucho, llena
+C 0x3091 agotado
+C 0x3095 y deja de pedalear
+C 0x32FD a doce vueltas del final
+C 0x3304 los relojes se paran
+C 0x330B que no se salga por la derecha
+C 0x331C cuantos juegan de verdad
+C 0x3415 aqui son cuatro, sin COMPUTER
+C 0x341E a los que no juegan les toca uno cualquiera
+C 0x3420 uno de ocho, y la tabla solo tiene siete: el octavo son nueve bytes del programa
+C 0x3426 por nueve bytes
+D 0x10BC 0x10F9 textos_de_la_cinta Textos
+D 0x1145 0x1146 valor_del_registro_1 Pantalla encendida, con interrupcion y sprites de 16 por 16
+D 0x114D 0x114F hueco_114D A cero
+D 0x1162 0x1163 var_1162 Si la vista esta hecha
+D 0x128D 0x12DD cifras Del 0 al 9, ocho bytes cada una
+D 0x12DD 0x12E5 dos_puntos El signo
+D 0x12E5 0x13B5 letras De la A a la Z, ocho bytes cada una
+D 0x13B5 0x13BD suelto_13B5 Un signo que no se usa
+D 0x13BD 0x146D cifras_grandes Del 0 al 9 y los dos puntos, de 8 por 16; aqui no se usan
+D 0x146D 0x147D hueco_146D A cero
+D 0x16A4 0x16A6 var_16A4 La pila, mientras se copia con ella
+D 0x1743 0x1747 decimas_del_reloj Color y dos cifras; y si los relojes estan en marcha
+D 0x1747 0x1750 reloj_parcial Cuadros, las cinco letras, un 0xFF y los segundos en total
+D 0x1750 0x1759 reloj_total Lo mismo; aqui se cargan los tiempos de las etapas de antes
+D 0x17B8 0x17BD suelto_17B8 5 bytes que nadie usa
+D 0x1803 0x1805 var_1803 La semilla del azar
+D 0x18D1 0x18D9 valores_del_vdp Los ocho registros
+D 0x1950 0x1961 resto_1950 Trozo sin uso: copiar a la VRAM
+D 0x1979 0x1986 resto_1979 Trozo sin uso: apuntar a la VRAM
+D 0x198F 0x1A00 resto_198F Trozo sin uso: poner un punto, y restos del menu
+D 0x1A00 0x1A80 colores_del_msx El byte de color del MSX para cada uno de los 128 del Spectrum
+D 0x1A80 0x1A9B resto_1A80 Trozo sin uso: poner un punto en la pantalla
+D 0x1AD3 0x1B1D textos_de_la_pausa Textos
+D 0x1C40 0x1C41 suelto_1C40 Un byte que nadie usa
+D 0x1D85 0x1D8D carreteras_corridas Donde esta cada una de las cuatro
+D 0x1D8D 0x1D92 variables_1D8D la altura de la carretera; el sitio en el recorrido; el sitio en el recorrido, con decimales
+D 0x1D92 0x1D9A desnivel_de_cada_tramo De menos diez a cuatro lineas
+D 0x1D9A 0x1E1A altura_por_columnas Ocho tramos por dieciseis columnas
+D 0x1E1A 0x2134 recorrido 794 tramos; con el sitio de salida quedan 508 hasta la meta
+D 0x2134 0x213C linea_de_cada_tramo Donde se pone su dibujo
+D 0x213C 0x217C donde_esta_cada_ciclista Ocho inclinaciones por cuatro pedaladas
+D 0x217C 0x2D7C paisaje Las montanias, 24 bytes por 128 lineas
+D 0x2E19 0x2E1C variables_2E19 la figura del ciclista; su linea y su columna
+D 0x2E3B 0x2E45 variables_de_la_subida La inclinacion, la marcha, el pedaleo, la velocidad y sus cuentas
+D 0x2E45 0x2E4D altura_por_inclinacion Donde va la carretera en la pantalla
+D 0x2EE0 0x2EF0 empuje_de_la_cuesta Por inclinacion: lo que frena o acelera
+D 0x2EF0 0x2EF1 suelto_2EF0 Un byte que nadie usa
+D 0x2EF1 0x2F2D avance_por_velocidad Sesenta
+D 0x2F2D 0x2F91 empuje_del_pedaleo Diez ritmos por diez marchas
+D 0x2F91 0x2FF5 gasto_del_pedaleo Diez ritmos por diez marchas; en positivo, descansa
+D 0x2FF5 0x2FFD velocidad_maxima Por inclinacion
+D 0x3061 0x3064 variables_3061 si sigue pulsada la tecla de la marcha; la cifra de la marcha
+D 0x30B6 0x30B8 variables_30B6 la energia; la energia, byte alto
+D 0x30DB 0x30E1 variables_de_la_barra Que valor ensenia, donde y cuantas casillas
+D 0x3130 0x3158 trozos_de_las_barras Cinco, de vacio a lleno
+D 0x3274 0x32D4 sprites_del_punto_dibujos Tres, de 16 por 16
+D 0x32D4 0x32E1 var_32D4 La cuenta del parpadeo del punto
+D 0x32E1 0x32F1 pendiente_en_el_perfil Por inclinacion
+D 0x32F1 0x32F4 variables_32F1 la linea del punto en el perfil; la linea del punto, byte alto; la columna del punto
+D 0x3362 0x3364 variables_3362 lo que falta para el cronometro; la columna del cronometro
+D 0x3364 0x33A5 textos_para_seguir Textos
+D 0x3401 0x3402 suelto_3401 Un byte que nadie usa
+D 0x3438 0x3477 tiempos_inventados Siete, y se elige entre ocho: el que falta es el programa que hay detras
+D 0x34CC 0x3504 textos_de_quien_corre PRIMER, SEGUNDO, TERCER y CUARTO
+D 0x3504 0x350D reloj_a_cero Nueve bytes
+D 0x350D 0x3531 tiempos_de_la_tabla Los cuatro primeros, de nueve bytes; COMPUTER no tiene sitio en esta etapa
+D 0x3531 0x7D31 ciclistas Ocho inclinaciones por cuatro pedaladas, de 48 por 48 puntos: mascara y dibujo
+D 0x7D31 0x8031 colores_de_la_pantalla 768, del Spectrum
+D 0x8031 0x8171 cronometro 32 por 40 puntos, con su mascara
+D 0x8171 0x82B1 cronometro_parado El mismo, cuando ya ha llegado
+D 0x82B1 0x85F1 dibujo_del_perfil 13 por 8 casillas
+D 0x85F1 0x8641 letrero_tiempo_parcial 5 por 2 casillas
+D 0x8641 0x8691 letrero_tiempo_total 5 por 2 casillas
+D 0x8691 0x86B9 letrero_en_blanco Para que parpadeen los demas
+D 0x86B9 0x8761 pedales 7 por 3 casillas
+D 0x8761 0x8791 letrero_velocidad 6 casillas
+D 0x8791 0x87C1 letrero_energia 6 casillas
+D 0x87C1 0x8CC1 trozos_de_la_carretera Dieciseis, de 40 por 16 puntos
+D 0x8CC1 0x8D60 hueco_8CC1 Aqui empieza la copia corrida: se hace al arrancar

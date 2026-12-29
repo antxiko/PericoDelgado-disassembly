@@ -1,0 +1,74 @@
+# Generado por tools/anota.py a partir de src/lector.mano. No se edita.
+L 0x0562 lee_un_bloque La LD-BYTES del Spectrum con los puertos del MSX, para las etapas; con acarreo si el bloque esta bien
+L 0x0578 espera_el_tono Hasta encontrar un pitido de cabecera
+L 0x05B1 un_byte_leido El primero es la marca; los demas van a la memoria
+L 0x05E4 mide_una_onda Dos cambios de la senial
+L 0x05E8 espera_un_cambio B cuenta lo que tarda; sin acarreo si no llega
+D 0x061A 0x061C suelto_061A Dos bytes que nadie usa
+C 0x0562 la rutina: sigue en espera_un_cambio
+C 0x0565 guarda HL: se saca mas adelante, en otra parte
+C 0x0566 guarda A y banderas: hace falta para otra cosa (el motor del casete)
+C 0x0569 el motor del casete
+C 0x056d elige el registro del PSG
+C 0x056f A y banderas otra vez, como en 0x0566
+C 0x0571 guarda A en el otro juego
+C 0x0573 sin interrupciones mientras: B cuenta lo que tarda
+C 0x0578 B cuenta lo que tarda
+C 0x057b no: hasta encontrar un pitido de cabecera
+C 0x0580 repite desde 0x0580, B vueltas
+C 0x0583 queda algo en HL?
+C 0x0584 cero si los dos bytes de HL lo son
+C 0x0585 no: atras, a 0x0580
+C 0x0587 dos cambios de la senial
+C 0x058a no: hasta encontrar un pitido de cabecera
+C 0x058e dos cambios de la senial
+C 0x0591 no: hasta encontrar un pitido de cabecera
+C 0x0596 no: hasta encontrar un pitido de cabecera
+C 0x0599 no: atras, a 0x058C: dos cambios de la senial
+C 0x059d B cuenta lo que tarda
+C 0x05a0 no: hasta encontrar un pitido de cabecera
+C 0x05a5 no: atras, a 0x059B: B cuenta lo que tarda
+C 0x05a7 B cuenta lo que tarda
+C 0x05aa sale de espera_el_tono si espera_un_cambio vuelve con NC
+C 0x05af adelante, a 0x05C9: dos cambios de la senial
+C 0x05b1 guarda A en el otro juego
+C 0x05b2 no: adelante, a 0x05B9
+C 0x05b7 adelante, a 0x05C3
+C 0x05bc sale de un_byte_leido si no es cero
+C 0x05c0 DE al byte siguiente, para la proxima
+C 0x05c1 adelante, a 0x05C5: dos cambios de la senial
+C 0x05c3 IX al byte siguiente
+C 0x05c6 recupera el A guardado: dos cambios de la senial
+C 0x05cb dos cambios de la senial
+C 0x05ce sale de un_byte_leido si mide_una_onda vuelve con NC
+C 0x05d6 no: atras, a 0x05CB: dos cambios de la senial
+C 0x05dc DE es cero?
+C 0x05dd cero si los dos bytes de DE lo son
+C 0x05de no: el primero es la marca
+C 0x05e3 sale con las banderas de esa comparacion de un_byte_leido
+C 0x05e4 B cuenta lo que tarda
+C 0x05e7 sale de mide_una_onda si espera_un_cambio vuelve con NC
+C 0x05eb no: atras, a 0x05EA
+C 0x05ed mira si A es cero
+C 0x05f0 sale de espera_un_cambio si es cero
+C 0x05f3 lee del PSG
+C 0x05f9 si: atras, a 0x05EE
+C 0x0603 al VDP
+C 0x0607 al VDP
+C 0x0609 acarreo: espera_un_cambio dice que no
+C 0x060a sale con acarreo de espera_un_cambio
+C 0x060f el motor del casete
+C 0x0613 al VDP
+C 0x0617 al VDP
+C 0x0619 fin de espera_un_cambio
+L 0x0580 espera_el_tono_1
+L 0x058c espera_el_tono_2
+L 0x059b espera_el_tono_3
+L 0x05b9 un_byte_leido_1
+L 0x05c3 un_byte_leido_2
+L 0x05c5 un_byte_leido_3
+L 0x05c9 un_byte_leido_4
+L 0x05cb un_byte_leido_5
+L 0x05ea espera_un_cambio_1
+L 0x05ee espera_un_cambio_2
+L 0x060b espera_un_cambio_3

@@ -1,0 +1,2860 @@
+# Generado por tools/anota.py a partir de src/etapa3.mano. No se edita.
+L 0x1060 entra Aqui salta el que lee la cinta
+L 0x1063 pide_la_cinta Pide que pongas la cinta en marcha y se muda a 0xFF00 para leer encima de si mismo
+L 0x1085 lee_la_etapa Se ejecuta en 0xFF00: busca el numero de la etapa y lee sus dos bloques en 0x1060 y 0x5060
+L 0x10F9 pon_la_interrupcion En 0x0038
+L 0x110C interrupcion Ensenia la vista cuando esta hecha y mueve los relojes
+L 0x114D valor_al_registro_7 El color del borde
+L 0x1156 ensenia_si_toca Si la vista nueva esta lista, a la pantalla
+L 0x1177 casilla_a_vram De la linea B y la columna C, en puntos, a HL
+L 0x1190 sitio_en_la_vista De la linea B y la columna C a su byte en la copia de la memoria, de 28 bytes por linea
+L 0x11AC ensenia_un_dibujo D filas de E casillas, de la memoria a la VRAM
+L 0x11D2 escribe_en_grande Cifras de 8 por 16, hasta un 0xFF
+L 0x11FD mira_el_mando Un bit por direccion: derecha, izquierda, abajo, arriba, fuego y pausa
+L 0x1206 mira_el_teclado Las cinco teclas elegidas
+L 0x120E mira_las_cinco B parejas de fila y bit
+L 0x1222 mira_la_pausa La sexta tecla
+L 0x122F mira_una_tecla Z si esta pulsada
+L 0x123A mira_el_joystick El registro 14 del PSG, con los bits en el mismo orden que las teclas
+L 0x126E espera_una_tecla Cualquiera
+L 0x1274 espera_que_suelten Todas
+L 0x127A una_fila_del_teclado La fila A, entera
+L 0x1289 hay_alguna_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x148E pantalla_de_un_color Borra los puntos y pone el color A
+L 0x14AB quita_los_sprites Para el VDP en el primero que toque
+L 0x14B1 pinta_un_ciclista 24 por 24 puntos, recortado en los bordes
+L 0x14DE recorta_por_la_izquierda Si la columna es negativa
+L 0x153A pinta_una_figura De C bytes por B lineas, recortada en los bordes
+L 0x159D mueve_los_relojes El parcial y el total, si la carrera esta en marcha
+L 0x15B9 un_reloj Cincuenta cuadros, un segundo; las cifras son letras
+L 0x1656 deshace_la_pantalla Apaga casillas al azar y luego las que queden
+L 0x16C0 apaga_una_casilla Negro sobre negro
+L 0x16DE color_de_una_casilla El que tiene ahora en la VRAM
+L 0x16F7 al_azar Con el registro R
+L 0x1708 una_letra Sus ocho puntos y su color
+L 0x173D escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x176B escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x1789 colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x17B0 prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x17C1 manda_los_registros Los ocho del VDP
+L 0x17DC borra_los_puntos Los 16 KB
+L 0x17E6 llena_los_colores Todos con el valor de B
+L 0x17F9 llena_los_nombres Por columnas de ocho casillas: asi un dibujo se manda seguido de arriba abajo
+L 0x1812 enciende_la_pantalla El registro 1
+L 0x181D llena_la_vram BC bytes con el valor de A
+L 0x182D un_byte_a_vram A, en HL
+L 0x1837 un_byte_de_la_vram El de HL
+L 0x1841 copia_a_vram BC bytes de HL a DE
+L 0x1864 apunta_para_escribir HL, la direccion de la VRAM
+L 0x1871 apunta_para_leer HL, la direccion de la VRAM
+L 0x1889 color_del_msx El color del Spectrum que hay en A, traducido
+L 0x19B3 la_pausa ESPACIO empieza la etapa otra vez; las demas teclas siguen
+L 0x19CE pinta_una_barra Siete casillas
+L 0x19DC una_barra De la ultima casilla a la primera
+L 0x1A0B trozo_de_la_barra Una casilla, de vacia a llena en cinco pasos
+L 0x1AC5 la_posicion Cuantos rivales van por delante, mas uno
+L 0x1B1A abre_el_enlace Programa los puertos 0x1F, 0x3F, 0x5F y 0x7F: el cable de la maquina de desarrollo
+L 0x1B2F mira_el_enlace Si llega un byte por el cable, es una orden
+L 0x1B54 enlace_salta 0xB5: dos bytes, y salta a esa direccion
+L 0x1B61 enlace_recibe 0xB4: direccion, cuantos y los bytes, a la memoria
+L 0x1B7D enlace_pagina 0xB7: un byte al puerto 0x7FFD, el de las paginas del Spectrum de 128 KB
+L 0x1B87 enlace_donde_va 0xBB: manda por donde iba el programa
+L 0x1B94 enlace_manda 0xB6: direccion y cuantos, y manda esa memoria
+L 0x1BB1 enlace_acaba Otra vez a la escucha
+L 0x1BC1 enlace_se_da_la_vuelta De recibir a mandar
+L 0x1BD3 recibe_un_byte Por el puerto 0x1F, con aviso en 0x3F
+L 0x1BE3 manda_un_byte Por el puerto 0x1F, con aviso en 0x3F
+L 0x1BF2 prepara_la_etapa Tambien abre el enlace
+L 0x1C00 desde_el_primer_jugador Con los tiempos que traian
+L 0x1C10 le_toca_a_uno Su nombre, el marcador y la carretera
+L 0x1C29 vuelta_de_la_bajada Los mandos; con la sexta tecla, la pausa
+L 0x1C35 mueve_y_pinta Lo que se hace en cada vuelta
+L 0x1C6F principio_de_la_bajada Los rivales y el corredor, a su sitio
+L 0x1CC2 mueve_al_corredor Hacia abajo: cae solo, y solo gira entre dos rumbos
+L 0x1DA1 mas_a_la_izquierda Ya no gira mas: se corre un sitio
+L 0x1DAC mas_a_la_derecha Ya no gira mas: se corre un sitio
+L 0x1DB7 rival_a_la_izquierda Se corre un sitio
+L 0x1DC0 rival_a_la_derecha Se corre un sitio
+L 0x1EBE apunta_una_figura B, que figura; E y D, donde
+L 0x1ED3 pinta_las_figuras Las apuntadas en esta vuelta
+L 0x1F4A corredor_de_amarillo Nueve casillas de alrededor, si eran blancas
+L 0x1F9C mira_la_cuneta La casilla de delante del corredor
+L 0x2025 recuerda_el_sitio Cada ocho lineas, por si se cae
+L 0x2061 se_ha_caido Pide la parada
+L 0x2069 espera_tras_la_caida Una tecla, con los relojes parados
+L 0x2086 mira_una_casilla Si no es carretera, se cae y va al ultimo sitio recordado
+L 0x20B5 frena_mucho Dieciseis menos, sin bajar de dieciseis
+L 0x20C6 frena_un_poco Dos menos, sin bajar de dieciseis
+L 0x211A mira_los_tuneles Al llegar a un corte, salta al trozo siguiente del mapa
+L 0x2159 tunel_para_un_rival El mismo salto
+L 0x21D2 lo_que_tapa_a_los_ciclistas Matorrales y muros que se pintan encima
+L 0x227C pinta_el_marcador El mapa, los letreros y el reloj
+L 0x26BF acaba_la_etapa Guarda el tiempo y pasa al jugador siguiente
+L 0x27C5 tabla_de_tiempos Los cinco: cuatro jugadores y COMPUTER
+L 0x2815 repite_o_sigue La S o la N
+L 0x2836 tiempo_de_un_jugador DE, donde esta el del jugador A
+L 0x2889 parpadea_hasta_una_tecla El tiempo y los letreros
+L 0x28E6 espera_o_tecla Medio segundo; con una tecla, sale tambien de la que llama
+L 0x28F5 a_la_etapa_siguiente Guarda los tiempos donde la cinta no los pisa
+L 0x2907 dice_quien_corre PRIMER, SEGUNDO... y carga su tiempo total
+L 0x29BB mueve_a_los_rivales Cada uno sigue una lista escrita: cuantas vueltas y que mandos
+L 0x2AB4 siguiente_rival Diez bytes mas alla
+L 0x2ABF pinta_un_rival Si se ve
+L 0x2F64 esta_a_la_vista Con acarreo si no se ve
+L 0x2FAA choca_con_el_corredor Frena
+L 0x2FDB mapa_pequenio Los puntos del primero de los rivales y del corredor
+L 0x3045 pon_un_sprite Uno solo, y corta la lista detras
+L 0x30FC mira_la_meta Al llegar abajo para los relojes y espera diez vueltas
+L 0x688A pinta_la_carretera Las casillas que se ven, en la copia de la memoria
+L 0x692E fila_cortada_de_arriba La que solo se ve a medias
+L 0x6961 copia_una_casilla 32 por 32 puntos
+L 0x69DB copia_una_del_reves De abajo arriba
+L 0x6A5D busca_la_casilla HL, sus puntos, y IX, como se copia
+L 0x6AA4 pon_los_colores Dieciseis por casilla, en la tabla de colores de la vista
+L 0x6B9B espera_a_la_pantalla Avisa de que la vista esta hecha y espera a que la interrupcion la ensenie
+L 0x6BA9 vista_a_la_vram Tres tercios; el de abajo, solo la mitad
+L 0x6C18 una_columna_de_casillas Ocho lineas de puntos y luego el color
+L 0x6C53 cambia_el_color Ocho lineas iguales
+L 0x6C8F casilla_de_la_derecha 64 bytes mas alla en la VRAM
+L 0x6CA6 mira_si_cambia_el_color Compara con lo que hay en la VRAM; ver la nota
+L 0x6CD0 media_columna_de_casillas Las cuatro de abajo
+L 0x6D5E mira_si_cambia_el_color_abajo Lo mismo para las cuatro de abajo
+D 0x10BC 0x10F9 textos_de_la_cinta Textos
+D 0x114C 0x114D valor_del_registro_1 Pantalla encendida, con interrupcion y sprites de 16 por 16
+D 0x1154 0x1156 sonidos_que_no_suenan Se apuntan, y nadie los lee
+D 0x129E 0x12EE cifras Del 0 al 9, ocho bytes cada una
+D 0x12EE 0x12F6 dos_puntos El signo
+D 0x12F6 0x13C6 letras De la A a la Z, ocho bytes cada una
+D 0x13C6 0x13CE suelto_13C6 Un signo que no se usa
+D 0x13CE 0x147E cifras_grandes Del 0 al 9 y los dos puntos, de 8 por 16; aqui no se usan
+D 0x147E 0x148E hueco_147E A cero
+D 0x159B 0x159D var_159B La pila de la interrupcion, que aqui nadie apunta
+D 0x163E 0x1642 decimas_del_reloj Color y dos cifras; y si los relojes estan en marcha
+D 0x1642 0x164B reloj_parcial Cuadros, las cinco letras, un 0xFF y los segundos en total
+D 0x164B 0x164C suelto_164B Un byte que nadie usa
+D 0x164C 0x1655 reloj_total Lo mismo; aqui se cargan los tiempos de las etapas de antes
+D 0x1655 0x1656 hueco_1655 A cero
+D 0x16BB 0x16C0 suelto_16BB 5 bytes que nadie usa
+D 0x1706 0x1708 var_1706 La semilla del azar
+D 0x17D4 0x17DC valores_del_vdp Los ocho registros
+D 0x1853 0x1864 resto_1853 Trozo sin uso: copiar a la VRAM
+D 0x187C 0x1889 resto_187C Trozo sin uso: apuntar a la VRAM
+D 0x1892 0x1900 resto_1892 Trozo sin uso: es del menu, que se cargaba en este mismo sitio
+D 0x1900 0x1980 colores_del_msx El byte de color del MSX para cada uno de los 128 del Spectrum
+D 0x1980 0x199B resto_1980 Trozo sin uso: poner un punto en la pantalla
+D 0x199B 0x19A0 variables_de_la_energia Aqui no se gasta ni se ve
+D 0x19A0 0x19B3 resto_19A0 Las cuentas de la energia y el gasto por velocidad de la etapa 1, sin uso
+D 0x19D6 0x19DC variables_de_la_barra Que valor ensenia, donde y cuantas casillas
+D 0x1A2B 0x1A53 trozos_de_las_barras Cinco, de vacio a lleno
+D 0x1A7B 0x1AC5 textos_de_la_pausa Textos
+D 0x1B18 0x1B1A var_1B18 La cifra de la posicion
+D 0x1C6E 0x1C6F suelto_1C6E Un byte que nadie usa
+D 0x1CC1 0x1CC2 var_1CC1 La cuenta de vueltas
+D 0x1DC9 0x1DCF variables_del_corredor La velocidad, lo andado, el paso y los mandos
+D 0x1DCF 0x1E4F pasos_del_corredor Lo que avanza por rumbo, a cuatro velocidades
+D 0x1E4F 0x1EAF pasos_de_los_rivales Lo que avanzan por rumbo, a tres velocidades
+D 0x1EAF 0x1EBE figura_de_cada_rumbo Cual de los dibujos
+D 0x1EF9 0x1EFA var_1EF9 Cuantas figuras hay apuntadas
+D 0x1EFA 0x1F4A figuras_apuntadas Figura, columna, linea y un byte sin usar
+D 0x204E 0x2061 sitios_recordados La linea del ultimo, el ultimo y el anterior
+D 0x2084 0x2086 variables_2084 si se acaba de caer; la cuenta para pararse
+D 0x20D7 0x20DA variables_20D7 lo que ha tocado en la cuneta; el rumbo al que rebota; si va por fuera de la carretera
+D 0x20DA 0x211A rumbo_tras_el_choque Por las casillas tocadas y el cuadrante; 0xFF, ninguno
+D 0x21A8 0x21D2 tuneles Seis: en que linea, a cual pasa, cuanto se corre y si es el interior
+D 0x2208 0x2214 dibujos_que_tapan Tres: bytes de ancho, lineas y donde estan
+D 0x2214 0x225F sitios_de_lo_que_tapa Quince: columna, linea y cual
+D 0x225F 0x227C hueco_225F Sitio para mas matorrales
+D 0x22EB 0x233B letrero_tiempo_parcial 5 por 2 casillas
+D 0x233B 0x239B letrero_posicion 6 por 2 casillas
+D 0x239B 0x23C3 letrero_en_blanco Para que parpadeen los demas
+D 0x23C3 0x2423 letrero_velocidad 6 casillas, y lo que sobra
+D 0x2423 0x245F colores_del_mapa_pequenio 4 por 15, del Spectrum
+D 0x245F 0x24DF colores_del_marcador 32 por 4, del Spectrum
+D 0x24DF 0x26BF mapa_pequenio_dibujo 4 por 15 casillas
+D 0x270D 0x2755 tiempos_inventados Ocho: el primero es el de COMPUTER, que se cambia por el del primer rival si llega; los demas, al azar para los jugadores que faltan
+D 0x2755 0x27C5 textos_de_la_tabla Textos
+D 0x2846 0x2848 hueco_2846 A cero
+D 0x2848 0x2887 textos_para_seguir Textos
+D 0x2887 0x2889 suelto_2887 2 bytes que nadie usa
+D 0x28E5 0x28E6 suelto_28E5 Un byte que nadie usa
+D 0x294D 0x2985 textos_de_quien_corre PRIMER, SEGUNDO, TERCER y CUARTO
+D 0x2985 0x298E reloj_a_cero Nueve bytes
+D 0x298E 0x29BB tiempos_de_la_tabla Los cinco, de nueve bytes
+D 0x2B06 0x2E60 recorridos_de_los_rivales Parejas: cuantas vueltas y que mandos; 0xFF, se para
+D 0x2E60 0x2EE2 rivales_al_principio Trece, de diez bytes
+D 0x2EE2 0x2F64 rivales Trece, de diez bytes
+D 0x3067 0x30C7 sprites_del_mapa Tres, de 16 por 16
+D 0x30C7 0x30C8 cuenta_del_mapa Para que parpadee el punto
+D 0x30C8 0x30FC variables_de_la_posicion El sitio en los colores, la cuenta, y un trozo de programa que nadie ejecuta entre medias
+D 0x3129 0x312A var_3129 La cuenta de la meta
+D 0x312A 0x3D8A ciclistas Veintidos, de 24 por 24 puntos: mascara y dibujo
+D 0x3D8A 0x3E4A matorral_que_tapa 32 por 24 puntos, con su mascara
+D 0x3E4A 0x3F4A muro_que_tapa 32 por 32 puntos, con su mascara
+D 0x3F4A 0x400A matorral_bajo_que_tapa 32 por 24 puntos, con su mascara
+D 0x400A 0x688A casillas Setenta y dos, de 32 por 32 puntos y 4 por 4 colores
+D 0x6B8A 0x6B9B sitio_en_el_mapa La columna, la linea, el rumbo, lo mismo para lo que se pinta, la esquina de la vista y si es el tunel
+D 0x6BA8 0x6BA9 var_6BA8 Si la vista esta hecha
+D 0x6D88 0x87E6 mapa 450 filas de 15 bytes: la columna donde empieza y 14 casillas; son tres vueltas iguales
+D 0x87E6 0x87E8 suelto_87E6 Dos bytes que nadie usa
+C 0x1060 tambien abre el enlace
+C 0x1063 A a cero, para borra los puntos y pone el color A
+C 0x1064 borra los puntos y pone el color A
+C 0x1067 textos
+C 0x106b columna, linea y texto, hasta un 0xFF
+C 0x106e todas
+C 0x1071 cualquiera
+C 0x1074 todas
+C 0x1077 el lector se muda antes de leer: la etapa cae encima de este programa
+C 0x107a la rutina: lo que acaba de copiar ahi
+C 0x107d 55 bytes
+C 0x1080 copia se ejecuta en: la rutina
+C 0x1082 lo que acaba de copiar ahi
+C 0x1085 el numero de etapa que se ha leido
+C 0x108e acarreo: lee_la_etapa dice que no
+C 0x108f la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x1092 mal leido: vuelve a buscar el numero
+C 0x1094 el numero de etapa que se ha leido
+C 0x1097 el numero de etapa que se ha leido: 4?
+C 0x1099 no: se ejecuta en 0xFF00
+C 0x109b los primeros 16 KB, encima del menu
+C 0x10a4 acarreo: lee_la_etapa dice que no
+C 0x10a5 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x10a8 no: se ejecuta en 0xFF00
+C 0x10aa y lo que quede: cada etapa mide lo suyo
+C 0x10b3 acarreo: lee_la_etapa dice que no
+C 0x10b4 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x10b7 si: aqui salta el que lee la cinta
+C 0x10ba se ejecuta en 0xFF00
+C 0x10f9 A a cero, para si los relojes estan en marcha
+C 0x10fa guarda si los relojes estan en marcha
+C 0x10ff la rutina: ensenia la vista cuando esta hecha y mueve los relojes
+C 0x110a vuelven las interrupciones, y con ellas los relojes
+C 0x110b fin de pon_la_interrupcion
+C 0x110c sin interrupciones mientras: al VDP
+C 0x110d guarda A y banderas mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x110e al VDP
+C 0x1110 es cero? (al VDP)
+C 0x1111 segun el signo, adelante
+C 0x1114 guarda HL mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x1115 guarda DE mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x1116 guarda BC mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x1117 cambia al otro juego de registros
+C 0x1118 guarda A en el otro juego
+C 0x1119 guarda A y banderas mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x111a guarda HL mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x111b guarda DE mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x111c guarda BC mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x111d guarda IX mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x111f guarda IY mientras llama a mira_el_enlace y ensenia_si_toca
+C 0x1121 la pila de la interrupcion: encima, por donde iba el programa
+C 0x1124 lee la pila de la interrupcion, que aqui nadie apunta
+C 0x1125 HL al byte siguiente de la pila de la interrupcion
+C 0x1126 H, de la pila de la interrupcion, que aqui nadie apunta
+C 0x1127 la pila de la interrupcion, que aqui nadie apunta, a L
+C 0x1128 la escucha del cable, cincuenta veces por segundo
+C 0x112b si la vista nueva esta lista, a la pantalla
+C 0x112e el parcial y el total, si la carrera esta en marcha
+C 0x1131 IY otra vez, como en 0x111F
+C 0x1133 IX otra vez, como en 0x111D
+C 0x1135 BC otra vez, como en 0x111C
+C 0x1136 DE otra vez, como en 0x111B
+C 0x1137 HL otra vez, como en 0x111A
+C 0x1138 A y banderas otra vez, como en 0x1119
+C 0x1139 recupera el A guardado
+C 0x113a vuelve a los de antes: al VDP
+C 0x113b BC otra vez: al VDP
+C 0x113c DE otra vez: al VDP
+C 0x113d HL otra vez: al VDP
+C 0x113e al VDP
+C 0x1140 pantalla encendida, con interrupcion y sprites de 16 por 16
+C 0x1143 al VDP
+C 0x1147 al VDP
+C 0x1149 A y banderas otra vez, como en 0x110D
+C 0x114a vuelven las interrupciones, y con ellas los relojes
+C 0x114b fin de interrupcion
+C 0x114d al VDP
+C 0x1151 al VDP
+C 0x1153 fin de valor_al_registro_7
+C 0x1156 lo pone a 1 la vuelta de la carrera cuando acaba de pintar
+C 0x1159 si la vista esta hecha, a B
+C 0x115a A a cero, para si la vista esta hecha
+C 0x115b guarda si la vista esta hecha
+C 0x115f A, contra si la vista esta hecha
+C 0x1160 no: adelante, a 0x1168
+C 0x1162 tres tercios
+C 0x1165 A a cero, y sin acarreo
+C 0x1166 un puerto que aqui no es nada: en el Spectrum, 0xFE es el borde
+C 0x1168 fin de ensenia_si_toca
+C 0x116b A: solo los bits de 0x3F
+C 0x116d sale de ensenia_si_toca si no es cero
+C 0x116f A - 0x40
+C 0x1173 A + 8
+C 0x1176 fin de ensenia_si_toca
+C 0x1177 guarda A y banderas: hace falta para otra cosa
+C 0x1179 A: solo los bits de 0xF8
+C 0x117c H a cero, para multiplicar solo L
+C 0x117e HL x 2, y quedan 2
+C 0x117f HL x 2, y quedan 1
+C 0x1180 HL x 2, y ya esta
+C 0x1182 A: solo los bits de 0x3F
+C 0x1187 A: solo los bits de 0xC0
+C 0x1189 A: gira a la derecha
+C 0x118a A: gira a la derecha
+C 0x118b A: gira a la derecha
+C 0x118c A, junto con H a cero, para multiplicar solo L
+C 0x118e A y banderas otra vez, como en 0x1177
+C 0x118f fin de casilla_a_vram
+C 0x1191 A: solo los bits de 0xF8
+C 0x1193 A: gira a la derecha
+C 0x1194 A: gira a la derecha
+C 0x1195 A: gira a la derecha
+C 0x1197 H a cero, para multiplicar solo L
+C 0x1199 HL x 2, y quedan 4
+C 0x119a HL x 2, y quedan 3
+C 0x119b HL x 2, y quedan 2
+C 0x119c HL x 2, y quedan 1
+C 0x119d HL x 2, y ya esta
+C 0x119f la esquina de la vista
+C 0x11a2 la esquina de la vista: solo los bits de 3
+C 0x11a4 la esquina de la vista + C
+C 0x11a7 H a cero, para multiplicar solo L, a A
+C 0x11a8 H a cero, para multiplicar solo L + 0x8B, con el acarreo
+C 0x11aa H a cero, para multiplicar solo L, a H
+C 0x11ab fin de sitio_en_la_vista
+C 0x11ac sin interrupciones mientras: de la linea B y la columna C, en puntos, a HL
+C 0x11ad guarda HL, que saldra en DE
+C 0x11ae de la linea B y la columna C, en puntos, a HL
+C 0x11b3 de doble en doble, hasta por 8
+C 0x11b4 de doble en doble, hasta por 8
+C 0x11b5 de doble en doble, hasta por 8
+C 0x11b7 DE, con lo que habia en HL
+C 0x11b8 guarda BC mientras llama a un_byte_a_vram
+C 0x11b9 guarda HL mientras llama a un_byte_a_vram
+C 0x11ba 0 vueltas
+C 0x11bc guarda BC mientras llama a un_byte_a_vram
+C 0x11bd lee el byte que toca: A, en HL
+C 0x11be A, en HL
+C 0x11c3 HL + BC
+C 0x11c4 DE al byte siguiente, para la proxima
+C 0x11c5 BC otra vez, como en 0x11BC
+C 0x11c7 no: atras, a 0x11BC: A, en HL
+C 0x11ca HL otra vez, como en 0x11B9
+C 0x11cb atras, a 0x1169
+C 0x11ce BC otra vez, como en 0x11B8
+C 0x11cf repite desde 0x11B8, B vueltas: 0 vueltas
+C 0x11d1 fin de ensenia_un_dibujo
+C 0x11d2 de la linea B y la columna C, en puntos, a HL
+C 0x11d5 HL pasa a DE: de la linea B y la columna C, en puntos, a HL
+C 0x11d6 la cifra, o el final
+C 0x11d9 IX al byte siguiente
+C 0x11db es 0xFF? (la cifra, o el final)
+C 0x11dd sale de escribe_en_grande si es igual (la cifra, o el final)
+C 0x11de guarda DE, que saldra en HL
+C 0x11df la cifra, o el final, a L
+C 0x11e0 H a cero, para multiplicar solo L
+C 0x11e5 la cifra, o el final - 0x10
+C 0x11e7 la cifra, o el final, a L
+C 0x11e8 HL x 2, y quedan 3
+C 0x11e9 HL x 2, y quedan 2
+C 0x11ea HL x 2, y quedan 1
+C 0x11eb HL x 2, y ya esta
+C 0x11ec H a cero, para multiplicar solo L - 1
+C 0x11ed H a cero, para multiplicar solo L - 1
+C 0x11ee HL + del 0 al 9 y los dos puntos, de 8 por 16
+C 0x11f2 BC bytes de HL a DE
+C 0x11f5 HL, con lo que habia en DE
+C 0x11f6 64: para sumarlo
+C 0x11f9 HL + 64
+C 0x11fa HL pasa a DE, y al reves
+C 0x11fb atras, a 0x11D6: la cifra, o el final
+C 0x11fd el mando, 0 teclado y 1 joystick
+C 0x1200 es cero? (el mando, 0 teclado y 1 joystick)
+C 0x1201 si: las cinco teclas elegidas
+C 0x1203 el registro 14 del PSG, con los bits en el mismo orden que las teclas
+C 0x120c 5 vueltas
+C 0x120e Z si esta pulsada
+C 0x1211 no: adelante, a 0x1219
+C 0x1213 acarreo: mira_las_cinco dice que no
+C 0x1214 E: a la izquierda, con el acarreo
+C 0x1216 adelante, a 0x121C: Z si esta pulsada
+C 0x1219 mira si A es cero
+C 0x121a E: a la izquierda, con el acarreo
+C 0x121c IX al byte siguiente
+C 0x121e IX al byte siguiente
+C 0x1220 repite desde 0x120E, 5 vueltas: Z si esta pulsada
+C 0x1226 Z si esta pulsada
+C 0x1229 no: adelante, a 0x122D
+C 0x122b pone el bit 5 de E
+C 0x122e fin de mira_la_pausa
+C 0x122f la fila de la tecla
+C 0x1232 que fila del teclado
+C 0x1234 la fila del teclado
+C 0x1236 el bit de la tecla
+C 0x1239 fin de mira_una_tecla
+C 0x123c elige el registro del PSG
+C 0x123e lee del PSG
+C 0x1240 los dos bits altos a uno: el conector, de salida
+C 0x1242 guarda A y banderas: hace falta para otra cosa (elige el registro del PSG)
+C 0x1245 elige el registro del PSG
+C 0x1247 A y banderas otra vez: su valor
+C 0x1248 su valor
+C 0x124c elige el registro del PSG
+C 0x124e lee del PSG
+C 0x1252 A: a la derecha: el bit 0 sale al acarreo
+C 0x1253 si: adelante, a 0x1257
+C 0x1255 pone el bit 3 de E
+C 0x1257 A: a la derecha: el bit 0 sale al acarreo
+C 0x1258 si: adelante, a 0x125C
+C 0x125a pone el bit 2 de E
+C 0x125c A: a la derecha: el bit 0 sale al acarreo
+C 0x125d si: adelante, a 0x1261
+C 0x125f pone el bit 1 de E
+C 0x1261 A: a la derecha: el bit 0 sale al acarreo
+C 0x1262 si: adelante, a 0x1266
+C 0x1264 pone el bit 0 de E
+C 0x1266 A: a la derecha: el bit 0 sale al acarreo
+C 0x1267 si: adelante, a 0x126B
+C 0x1269 pone el bit 4 de E
+C 0x126c la sexta tecla
+C 0x126e mira las nueve filas
+C 0x1271 si: cualquiera
+C 0x1273 fin de espera_una_tecla
+C 0x1274 mira las nueve filas
+C 0x1277 no: todas
+C 0x1279 fin de espera_que_suelten
+C 0x127a guarda BC: hace falta para otra cosa (que fila del teclado)
+C 0x127c sin interrupciones mientras: que fila del teclado
+C 0x127d que fila del teclado
+C 0x127f A: solo los bits de 0xF0
+C 0x1282 que fila del teclado
+C 0x1284 la fila del teclado
+C 0x1286 vuelven las interrupciones, y con ellas los relojes
+C 0x1287 BC otra vez, como en 0x127A
+C 0x1288 fin de una_fila_del_teclado
+C 0x128b que fila del teclado
+C 0x128d A: solo los bits de 0xF0
+C 0x1290 que fila del teclado
+C 0x1292 la fila del teclado
+C 0x1294 es 0xFF? (la fila del teclado)
+C 0x1296 sale de hay_alguna_tecla si no es igual (la fila del teclado)
+C 0x129b sale de hay_alguna_tecla si es igual
+C 0x129c atras, a 0x128B: que fila del teclado
+C 0x148e el color del Spectrum que hay en A, traducido
+C 0x1497 BC bytes con el valor de A
+C 0x14a1 BC bytes con el valor de A
+C 0x14a7 para el VDP en el primero que toque
+C 0x14aa fin de pantalla_de_un_color
+C 0x14ad A, en HL
+C 0x14b0 fin de quita_los_sprites
+C 0x14b5 H: entre 2
+C 0x14b7 L: a la derecha, con el acarreo
+C 0x14b9 guarda HL, que saldra en BC
+C 0x14bb H a cero, para multiplicar solo L
+C 0x14bd HL x 2, y quedan 3
+C 0x14be HL x 2, y quedan 2
+C 0x14bf HL x 2, y quedan 1
+C 0x14c0 HL x 2, y ya esta
+C 0x14c1 BC, con lo que habia en HL
+C 0x14c2 HL + BC
+C 0x14c6 HL + veintidos, de 24 por 24 puntos
+C 0x14cb guarda BC mientras llama a sitio_en_la_vista
+C 0x14ce cambia al otro juego de registros
+C 0x14d0 vuelve a los de antes
+C 0x14d2 HL pasa a DE, y al reves
+C 0x14d7 0xA0?
+C 0x14d9 si: si la columna es negativa
+C 0x14df 0xD8?
+C 0x14e1 si: adelante, a 0x14EE: de la linea B y la columna C a su byte
+C 0x14e3 A: entre 2, con signo
+C 0x14e5 A: entre 2, con signo
+C 0x14e7 A: entre 2, con signo
+C 0x14ee guarda HL, que saldra en BC
+C 0x14ef de la linea B y la columna C a su byte en la copia de la memoria, de 28 bytes por linea
+C 0x14f2 BC, con lo que habia en HL
+C 0x14f3 HL + BC
+C 0x14f4 HL pasa a DE, y al reves
+C 0x14f5 BC otra vez, como en 0x14CB
+C 0x14f7 guarda A en el otro juego
+C 0x14f8 0x20 menos C
+C 0x14fa 0x20 menos C - C
+C 0x14fb cambia al otro juego de registros
+C 0x14fd vuelve a los de antes
+C 0x14fe HL pasa a DE, y al reves
+C 0x14ff recupera el A guardado
+C 0x1501 guarda A en el otro juego
+C 0x1502 cambia al otro juego de registros
+C 0x1505 vuelve a los de antes
+C 0x1506 0xA0?
+C 0x1508 no: adelante, a 0x1531
+C 0x150b lee el byte que toca
+C 0x150d DE al byte siguiente, para la proxima
+C 0x150e HL pasa a DE, y al reves
+C 0x1510 HL pasa a DE, y al reves
+C 0x1511 lo guarda donde apunta HL
+C 0x1512 HL al byte siguiente, para la proxima
+C 0x1513 DE al byte siguiente, que es el que toca
+C 0x1514 lee el byte que toca
+C 0x1516 DE al byte siguiente, para la proxima
+C 0x1517 HL pasa a DE, y al reves
+C 0x1519 HL pasa a DE, y al reves
+C 0x151a lo guarda donde apunta HL
+C 0x151b HL al byte siguiente, para la proxima
+C 0x151c DE al byte siguiente, que es el que toca
+C 0x151d lee el byte que toca
+C 0x151f DE al byte siguiente, para la proxima
+C 0x1520 HL pasa a DE, y al reves
+C 0x1522 HL pasa a DE, y al reves
+C 0x1523 lo guarda donde apunta HL
+C 0x1524 HL al byte siguiente, para la proxima
+C 0x1525 DE al byte siguiente, para la proxima
+C 0x1526 cambia al otro juego de registros
+C 0x1528 vuelve a los de antes
+C 0x1529 HL + A, sin tocar otros registros
+C 0x152a L, ya sumado
+C 0x152b el acarreo pasa a H
+C 0x152c sin contar L dos veces
+C 0x152d H, ya sumado: HL listo
+C 0x152e repite desde 0x14FF, B vueltas
+C 0x1530 fin de recorta_por_la_izquierda
+C 0x1532 de doble en doble, hasta por 2
+C 0x1533 DE + A, sin tocar otros registros
+C 0x1534 E, ya sumado
+C 0x1535 el acarreo pasa a D
+C 0x1536 sin contar E dos veces
+C 0x1537 D, ya sumado: DE listo
+C 0x1538 atras, a 0x152E
+C 0x153a guarda BC mientras llama a sitio_en_la_vista
+C 0x153d cambia al otro juego de registros
+C 0x153f vuelve a los de antes
+C 0x1541 HL pasa a DE, y al reves
+C 0x1546 0xA0?
+C 0x1548 si: adelante, a 0x154D
+C 0x154b 0 vueltas
+C 0x154e 0xD8?
+C 0x1550 si: adelante, a 0x155D: de la linea B y la columna C a su byte
+C 0x1552 A: entre 2, con signo
+C 0x1554 A: entre 2, con signo
+C 0x1556 A: entre 2, con signo
+C 0x155d guarda HL, que saldra en BC
+C 0x155e de la linea B y la columna C a su byte en la copia de la memoria, de 28 bytes por linea
+C 0x1561 BC, con lo que habia en HL
+C 0x1562 HL + BC
+C 0x1563 HL pasa a DE, y al reves
+C 0x1564 BC otra vez, como en 0x153A
+C 0x1566 guarda A en el otro juego
+C 0x1567 0x20 menos C
+C 0x1569 0x20 menos C - C
+C 0x156a cambia al otro juego de registros
+C 0x156c vuelve a los de antes
+C 0x156d HL pasa a DE, y al reves
+C 0x156e recupera el A guardado
+C 0x1570 guarda A en el otro juego
+C 0x1571 cambia al otro juego de registros
+C 0x1574 vuelve a los de antes
+C 0x1575 0xA0?
+C 0x1577 no: adelante, a 0x1592
+C 0x157a lee el byte que toca
+C 0x157c DE al byte siguiente, para la proxima
+C 0x157d HL pasa a DE, y al reves
+C 0x157f HL pasa a DE, y al reves
+C 0x1580 lo guarda donde apunta HL
+C 0x1581 HL al byte siguiente, para la proxima
+C 0x1582 DE al byte siguiente, para la proxima
+C 0x1584 no: atras, a 0x157A
+C 0x1587 cambia al otro juego de registros
+C 0x1589 vuelve a los de antes
+C 0x158a HL + A, sin tocar otros registros
+C 0x158b L, ya sumado
+C 0x158c el acarreo pasa a H
+C 0x158d sin contar L dos veces
+C 0x158e H, ya sumado: HL listo
+C 0x158f repite desde 0x156E, B vueltas
+C 0x1591 fin de pinta_una_figura
+C 0x1593 de doble en doble, hasta por 2
+C 0x1594 DE + A, sin tocar otros registros
+C 0x1595 E, ya sumado
+C 0x1596 el acarreo pasa a D
+C 0x1597 sin contar E dos veces
+C 0x1598 D, ya sumado: DE listo
+C 0x1599 atras, a 0x158F
+C 0x159d si los relojes estan en marcha
+C 0x15a0 es cero? (si los relojes estan en marcha)
+C 0x15a1 sale de mueve_los_relojes si es cero: si los relojes estan en marcha
+C 0x15a2 el reloj parcial
+C 0x15aa cincuenta cuadros, un segundo
+C 0x15ad el reloj total
+C 0x15b5 cincuenta cuadros, un segundo
+C 0x15b8 fin de mueve_los_relojes
+C 0x15b9 cuadros, no centesimas: cincuenta por segundo
+C 0x15ba los cuadros del segundo
+C 0x15bd los cuadros del segundo + 1
+C 0x15be guarda los cuadros del segundo
+C 0x15c1 cincuenta: ha pasado un segundo
+C 0x15c3 no: adelante, a 0x1615
+C 0x15c5 los cuadros del segundo, a cero
+C 0x15c9 los segundos en total, que nadie llega a comparar
+C 0x15cc no: adelante, a 0x15D1: los segundos
+C 0x15ce los segundos en total, byte alto, uno mas
+C 0x15d1 los segundos
+C 0x15d4 los segundos + 1
+C 0x15d5 guarda los segundos
+C 0x15d8 los segundos: 0x3A?
+C 0x15da si: adelante, a 0x160D: cifras de 8 por 16, hasta
+C 0x15dc los segundos: 0x30
+C 0x15e0 las decenas de segundo
+C 0x15e3 las decenas de segundo + 1
+C 0x15e4 guarda las decenas de segundo
+C 0x15e7 las decenas de segundo: 0x36?
+C 0x15e9 si: adelante, a 0x160D: cifras de 8 por 16, hasta
+C 0x15eb las decenas de segundo: 0x30
+C 0x15ef los minutos
+C 0x15f2 los minutos + 1
+C 0x15f3 guarda los minutos
+C 0x15f6 los minutos: 0x3A?
+C 0x15f8 si: adelante, a 0x160D: cifras de 8 por 16, hasta
+C 0x15fa los minutos: 0x30
+C 0x15fe las decenas de minuto
+C 0x1601 las decenas de minuto + 1
+C 0x1602 guarda las decenas de minuto
+C 0x1605 las decenas de minuto: 0x36?
+C 0x1607 si: adelante, a 0x160D: cifras de 8 por 16, hasta
+C 0x1609 las decenas de minuto: 0x30
+C 0x160d IX al byte siguiente
+C 0x1610 mira si A es cero
+C 0x1611 cifras de 8 por 16, hasta un 0xFF
+C 0x1614 A a cero, y sin acarreo
+C 0x1615 BC otra vez, como en 0x15B9
+C 0x1616 bit 1 de A?
+C 0x1618 sale de un_reloj si no es cero
+C 0x1619 de doble en doble, hasta por 2
+C 0x161d A - 0x0A
+C 0x161f no: atras, a 0x161C
+C 0x1621 A + 0x0A
+C 0x1626 A + 0xB0
+C 0x1628 lo guarda donde apunta HL
+C 0x1629 HL, al byte de antes
+C 0x162b A + 0x30
+C 0x162d lo guarda donde apunta HL
+C 0x162e HL, al byte de antes
+C 0x162f HL pasa a DE, y al reves
+C 0x1631 A + 8
+C 0x1635 A + 0x28
+C 0x1638 0x28?
+C 0x163a el color, y letras hasta la que lleva el bit 7
+C 0x163d fin de un_reloj
+C 0x1656 cambia al otro juego de registros
+C 0x1659 vuelve a los de antes
+C 0x165d guarda BC, que saldra en A y banderas
+C 0x165e cambia al otro juego de registros
+C 0x1660 vuelve a los de antes
+C 0x1661 no: adelante, a 0x1666: con el registro R
+C 0x1663 A y banderas, con lo que habia en BC
+C 0x1664 adelante, a 0x16A7: negro sobre negro
+C 0x1666 guarda A en el otro juego: con el registro R
+C 0x1667 con el registro R
+C 0x166a A: solo los bits de 0x1F
+C 0x166c 0x13?
+C 0x166e si: adelante, a 0x1672
+C 0x1670 A - 0x0C
+C 0x1673 de doble en doble, hasta por 16
+C 0x1674 de doble en doble, hasta por 16
+C 0x1675 de doble en doble, hasta por 16
+C 0x1676 de doble en doble, hasta por 16
+C 0x1678 H a cero, para multiplicar solo L
+C 0x167a HL x 2, y ya esta
+C 0x167b HL pasa a DE, y al reves
+C 0x167c con el registro R
+C 0x167f A: solo los bits de 0x1F
+C 0x1681 0x17?
+C 0x1683 si: adelante, a 0x1687: el que tiene ahora en la VRAM
+C 0x1685 A - 0x17
+C 0x1687 A + 0
+C 0x168a el que tiene ahora en la VRAM
+C 0x168d 0x11?
+C 0x168f si: atras, a 0x165E
+C 0x1691 5 bytes que nadie usa
+C 0x1695 guarda la columna de la casilla al azar
+C 0x1698 guarda su linea
+C 0x169b negro sobre negro
+C 0x169e cambia al otro juego de registros
+C 0x16a0 vuelve a los de antes
+C 0x16a1 saca BC, que se guardo antes de llegar aqui
+C 0x16a2 BC, una vuelta menos
+C 0x16a3 queda algo en BC?
+C 0x16a4 cero si los dos bytes de BC lo son
+C 0x16a5 no: atras, a 0x165D
+C 0x16a9 guarda BC mientras llama a apaga_una_casilla
+C 0x16ac negro sobre negro
+C 0x16b0 bit 7 de C?
+C 0x16b2 no: atras, a 0x16AC: negro sobre negro
+C 0x16b4 BC otra vez, como en 0x16A9
+C 0x16b6 bit 7 de B?
+C 0x16b8 no: atras, a 0x16A9: negro sobre negro
+C 0x16ba fin de deshace_la_pantalla
+C 0x16c0 guarda BC mientras llama a casilla_a_vram y llena_la_vram
+C 0x16c1 B: x 2
+C 0x16c3 B: x 2
+C 0x16c5 B: x 2
+C 0x16c7 C: x 2
+C 0x16c9 C: x 2
+C 0x16cb C: x 2
+C 0x16cd de la linea B y la columna C, en puntos, a HL
+C 0x16d1 A + 0x20
+C 0x16d9 BC bytes con el valor de A
+C 0x16dc BC otra vez, como en 0x16C0
+C 0x16dd fin de apaga_una_casilla
+C 0x16de guarda BC mientras llama a casilla_a_vram y un_byte_de_la_vram
+C 0x16df B: x 2
+C 0x16e1 B: x 2
+C 0x16e3 B: x 2
+C 0x16e5 C: x 2
+C 0x16e7 C: x 2
+C 0x16e9 C: x 2
+C 0x16eb de la linea B y la columna C, en puntos, a HL
+C 0x16ef A + 0x20
+C 0x16f2 el de HL
+C 0x16f5 BC otra vez, como en 0x16DE
+C 0x16f6 fin de color_de_una_casilla
+C 0x16f7 guarda HL: hace falta para otra cosa (la semilla del azar)
+C 0x16f8 la semilla del azar
+C 0x16fb un numero al azar: el registro R
+C 0x16fd un numero al azar: gira a la derecha
+C 0x16fe un numero al azar + la semilla del azar, byte bajo
+C 0x16ff un numero al azar + la semilla del, comparado, bit a bit, con la semilla del azar
+C 0x1700 un numero al azar + la semilla del azar, byte bajo, a L
+C 0x1701 guarda la semilla del azar
+C 0x1704 HL otra vez, como en 0x16F7
+C 0x1705 fin de al_azar
+C 0x1708 guarda HL, que saldra en DE
+C 0x170c 0x41?
+C 0x170e no: adelante, a 0x171A
+C 0x1713 0x20?
+C 0x1715 si: adelante, a 0x171A
+C 0x1717 4382: para sumarlo
+C 0x171b H a cero, para multiplicar solo L
+C 0x171d HL x 2, y quedan 2
+C 0x171e HL x 2, y quedan 1
+C 0x171f HL x 2, y ya esta
+C 0x1720 HL + 4382
+C 0x1721 DE, con lo que habia en HL
+C 0x1722 guarda DE, que saldra en HL
+C 0x1726 BC bytes de HL a DE
+C 0x1729 cambia al otro juego de registros
+C 0x172a guarda BC: hace falta para otra cosa
+C 0x172b vuelve a los de antes
+C 0x172c BC otra vez, como en 0x172A
+C 0x172d HL, con lo que habia en DE
+C 0x172f A + 0x20
+C 0x1733 el color del Spectrum que hay en A, traducido
+C 0x1739 BC bytes con el valor de A
+C 0x173c fin de una_letra
+C 0x173d de la linea B y la columna C, en puntos, a HL
+C 0x1740 lee el byte que toca
+C 0x1741 cambia al otro juego de registros
+C 0x1743 vuelve a los de antes
+C 0x1744 DE al byte siguiente, que es el que toca
+C 0x1745 lee el byte que toca
+C 0x1746 quita el bit 7 de A
+C 0x1748 guarda HL mientras llama a una_letra
+C 0x1749 guarda DE mientras llama a una_letra
+C 0x174a sus ocho puntos y su color
+C 0x174d DE otra vez, como en 0x1749
+C 0x174e HL otra vez, como en 0x1748
+C 0x174f 64: para sumarlo
+C 0x1753 A, con los bits de 7 puestos
+C 0x1755 HL + 64
+C 0x1756 A, contra 64, byte alto
+C 0x1757 no: adelante, a 0x1764
+C 0x1759 quita el bit 6 de 64, byte bajo
+C 0x175b quita el bit 7 de 64, byte bajo
+C 0x175d A: solo los bits de 0x18
+C 0x1764 lee el byte que toca
+C 0x1765 DE al byte siguiente, para la proxima
+C 0x1766 bit 7 de A?
+C 0x1768 no: atras, a 0x1745: sus ocho puntos y su color
+C 0x176a fin de escribe_un_texto
+C 0x176b la columna del texto, o el final
+C 0x176e es 0xFF? (la columna del texto, o el final)
+C 0x1770 sale de escribe_los_textos si es igual (la columna del texto, o el final)
+C 0x1771 x 8: la columna del texto, o el final
+C 0x1772 x 8: la columna del texto, o el final
+C 0x1773 x 8: la columna del texto, o el final
+C 0x1774 sigue la cuenta del sitio en la tabla
+C 0x1775 la linea del texto
+C 0x1778 x 8: la linea del texto
+C 0x1779 x 8: la linea del texto
+C 0x177a x 8: la linea del texto
+C 0x177b sigue la cuenta del sitio en la tabla
+C 0x177c IX pasa a DE
+C 0x177e y ya esta en DE
+C 0x177f DE al byte siguiente, para la proxima
+C 0x1780 DE al byte siguiente, para la proxima
+C 0x1781 el color, y letras hasta la que lleva el bit 7
+C 0x1784 DE pasa a IX
+C 0x1785 y ya esta en IX
+C 0x1787 columna, linea y texto, hasta un 0xFF
+C 0x1789 guarda BC mientras llama a color_del_msx y llena_la_vram
+C 0x178a guarda DE mientras llama a color_del_msx y llena_la_vram
+C 0x178b guarda BC mientras llama a color_del_msx y llena_la_vram
+C 0x178c lee el byte que toca: el color del Spectrum que hay en A
+C 0x178d el color del Spectrum que hay en A, traducido
+C 0x1790 HL pasa a DE: el color del Spectrum que hay en A, traducido
+C 0x1794 BC bytes con el valor de A
+C 0x1797 64: para sumarlo
+C 0x179a HL + 64
+C 0x179b HL pasa a DE, y al reves
+C 0x179c HL al byte siguiente, para la proxima
+C 0x179d BC otra vez, como en 0x178B
+C 0x179f no: atras, a 0x178B: el color del Spectrum que hay en A
+C 0x17a2 DE otra vez, como en 0x178A
+C 0x17a3 7: para sumarlo
+C 0x17a6 HL pasa a DE, y al reves
+C 0x17a7 HL + 7
+C 0x17a8 atras, a 0x1169
+C 0x17ab HL pasa a DE, y al reves
+C 0x17ac BC otra vez, como en 0x1789
+C 0x17ad repite desde 0x1789, B vueltas: el color del Spectrum que hay en A
+C 0x17af fin de colores_de_un_dibujo
+C 0x17b0 los ocho del VDP
+C 0x17b3 los 16 KB
+C 0x17b6 por columnas de ocho casillas
+C 0x17bb todos con el valor de B
+C 0x17be el registro 1
+C 0x17c3 los ocho registros
+C 0x17cb A, con los bits de 0x80 puestos
+C 0x17cf A: solo los bits de 0x7F
+C 0x17d1 no: atras, a 0x17C8
+C 0x17d3 fin de manda_los_registros
+C 0x17e2 0 vueltas
+C 0x17e4 adelante, a 0x17EC: HL, la direccion de la VRAM
+C 0x17ec HL, la direccion de la VRAM
+C 0x17f3 DE, una vuelta menos
+C 0x17f4 queda algo en DE?
+C 0x17f5 cero si los dos bytes de DE lo son
+C 0x17f6 no: atras, a 0x17F1
+C 0x17f8 fin de llena_los_colores
+C 0x17fc HL, la direccion de la VRAM
+C 0x1801 3 vueltas
+C 0x1803 A a cero, y sin acarreo
+C 0x1806 A + 8
+C 0x1808 no: atras, a 0x1804
+C 0x180b 8?
+C 0x180d no: atras, a 0x1804
+C 0x180f repite desde 0x1803, 3 vueltas
+C 0x1811 fin de llena_los_nombres
+C 0x181c fin de enciende_la_pantalla
+C 0x181d sin interrupciones mientras: HL, la direccion de la VRAM
+C 0x181e guarda A en el otro juego: HL, la direccion de la VRAM
+C 0x181f HL, la direccion de la VRAM
+C 0x1822 recupera el A guardado: a la VRAM
+C 0x1823 a la VRAM
+C 0x1825 guarda A en el otro juego
+C 0x1826 BC, una vuelta menos
+C 0x1827 queda algo en BC?
+C 0x1828 cero si los dos bytes de BC lo son
+C 0x1829 no: atras, a 0x1822: a la VRAM
+C 0x182b vuelven las interrupciones, y con ellas los relojes
+C 0x182c fin de llena_la_vram
+C 0x182d sin interrupciones mientras: HL, la direccion de la VRAM
+C 0x182e guarda A en el otro juego: HL, la direccion de la VRAM
+C 0x182f HL, la direccion de la VRAM
+C 0x1832 recupera el A guardado: a la VRAM
+C 0x1833 a la VRAM
+C 0x1835 vuelven las interrupciones, y con ellas los relojes
+C 0x1836 fin de un_byte_a_vram
+C 0x1837 sin interrupciones mientras: HL, la direccion de la VRAM
+C 0x1838 guarda A en el otro juego: HL, la direccion de la VRAM
+C 0x1839 HL, la direccion de la VRAM
+C 0x183c recupera el A guardado: a la VRAM
+C 0x183d a la VRAM
+C 0x183f vuelven las interrupciones, y con ellas los relojes
+C 0x1840 fin de un_byte_de_la_vram
+C 0x1841 sin interrupciones mientras: HL, la direccion de la VRAM
+C 0x1842 HL pasa a DE, y al reves
+C 0x1843 HL, la direccion de la VRAM
+C 0x1846 HL pasa a DE: HL, la direccion de la VRAM
+C 0x1847 lee el byte que toca: a la VRAM
+C 0x1848 a la VRAM
+C 0x184a HL al byte siguiente, para la proxima
+C 0x184b BC, una vuelta menos
+C 0x184c queda algo en BC?
+C 0x184d cero si los dos bytes de BC lo son
+C 0x184e no: atras, a 0x1847: a la VRAM
+C 0x1851 vuelven las interrupciones, y con ellas los relojes
+C 0x1852 fin de copia_a_vram
+C 0x1865 al VDP
+C 0x1868 solo 14 bits de direccion
+C 0x186a bit 6: es para escribir
+C 0x186c al VDP
+C 0x186e tiempo muerto: el VDP no va mas deprisa
+C 0x186f tiempo muerto: el VDP no va mas deprisa
+C 0x1870 fin de apunta_para_escribir
+C 0x1872 al VDP
+C 0x1875 solo 14 bits de direccion
+C 0x1877 al VDP
+C 0x1879 tiempo muerto: el VDP no va mas deprisa
+C 0x187a tiempo muerto: el VDP no va mas deprisa
+C 0x187b fin de apunta_para_leer
+C 0x1889 guarda HL: hace falta para otra cosa (el byte de color del MSX para cada uno)
+C 0x188a el byte de color del MSX para cada uno de los 128 del Spectrum
+C 0x188d A + el byte de color del MSX para cada uno
+C 0x188f lee el byte que toca
+C 0x1890 HL otra vez, como en 0x1889
+C 0x1891 fin de color_del_msx
+C 0x19b3 A a cero, y sin acarreo
+C 0x19b4 la velocidad del corredor
+C 0x19b7 guarda que valor ensenia la barra
+C 0x19be guarda sus casillas y lo que vale la ultima
+C 0x19c6 guarda el sitio de la barra
+C 0x19ca siete casillas
+C 0x19cd fin de la_pausa
+C 0x19ce guarda HL mientras llama a una_barra
+C 0x19cf guarda BC mientras llama a una_barra
+C 0x19d0 de la ultima casilla a la primera
+C 0x19d3 BC otra vez, como en 0x19CF
+C 0x19d4 HL otra vez, como en 0x19CE
+C 0x19d5 fin de pinta_una_barra
+C 0x19dc el sitio de la barra
+C 0x19e0 de la linea B y la columna C, en puntos, a HL
+C 0x19e3 que valor ensenia la barra
+C 0x19e7 el valor que ensenia
+C 0x19ea quita el bit 0 del valor que ensenia
+C 0x19ec sus casillas y lo que vale la ultima
+C 0x19f0 el valor que ensenia, a A
+C 0x19f1 el valor que ensenia - sus casillas y lo que vale la ultima
+C 0x19f2 el valor que ensenia - sus casillas y lo que vale, a E
+C 0x19f5 si: adelante, a 0x19FF: una casilla, de vacia a llena en cinco pasos
+C 0x19f7 sus casillas y lo que vale la ultima, byte bajo, a D
+C 0x19f8 el valor que ensenia - sus casillas y lo que vale, a A
+C 0x19f9 el valor que ensenia - sus casillas y lo que vale: 8?
+C 0x19fb si: adelante, a 0x19FF: una casilla, de vacia a llena en cinco pasos
+C 0x19ff A: entre 2
+C 0x1a01 una casilla, de vacia a llena en cinco pasos
+C 0x1a05 A - 8
+C 0x1a08 repite desde 0x19F0, B vueltas
+C 0x1a0a fin de una_barra
+C 0x1a0b guarda DE mientras llama a copia_a_vram
+C 0x1a0c guarda HL mientras llama a copia_a_vram
+C 0x1a0d guarda BC mientras llama a copia_a_vram
+C 0x1a0e de doble en doble, hasta por 8
+C 0x1a0f de doble en doble, hasta por 8
+C 0x1a10 de doble en doble, hasta por 8
+C 0x1a11 cinco, de vacio a lleno
+C 0x1a14 A + cinco, de vacio a lleno, byte bajo
+C 0x1a17 A + 0, con el acarreo
+C 0x1a1d HL pasa a DE, y al reves
+C 0x1a1e BC bytes de HL a DE
+C 0x1a21 BC otra vez, como en 0x1A0D
+C 0x1a22 HL otra vez, como en 0x1A0C
+C 0x1a23 64: para restarlo
+C 0x1a26 quita el acarreo antes de restar
+C 0x1a27 HL - 64: para restarlo
+C 0x1a29 DE otra vez, como en 0x1A0B
+C 0x1a2a fin de trozo_de_la_barra
+C 0x1a53 A a cero, para si los relojes estan en marcha
+C 0x1a54 guarda si los relojes estan en marcha
+C 0x1a57 apaga casillas al azar y luego las que queden
+C 0x1a5a textos
+C 0x1a5e columna, linea y texto, hasta un 0xFF
+C 0x1a61 todas
+C 0x1a64 cualquiera
+C 0x1a67 vuelven las interrupciones, y con ellas los relojes
+C 0x1a6a la fila A, entera
+C 0x1a6d A: solo los bits de 1
+C 0x1a6f si: su nombre, el marcador y la carretera
+C 0x1a72 1, para si los relojes estan en marcha
+C 0x1a74 guarda si los relojes estan en marcha
+C 0x1a77 A a cero, para lo que se hace en cada vuelta
+C 0x1a78 lo que se hace en cada vuelta
+C 0x1ac5 trece, de diez bytes
+C 0x1ac9 la linea del rival
+C 0x1acc la linea, byte alto
+C 0x1acf la linea de la meta para el primero de los rivales
+C 0x1ad2 quita el acarreo antes de restar
+C 0x1ad3 HL - la linea de la meta para el primero de
+C 0x1ad5 no: adelante, a 0x1AE2: desde aqui
+C 0x1ad7 el reloj parcial de ese momento
+C 0x1ada pasa a ser el tiempo de COMPUTER, pero la tabla es de tiempos totales: sale uno de dos minutos entre los de ocho
+C 0x1add 9 bytes
+C 0x1ae0 copia el reloj parcial en: ocho
+C 0x1ae2 desde aqui, la posicion; antes, el reloj del primero
+C 0x1ae5 siete lineas mas alla del corredor
+C 0x1ae8 la linea del corredor en el mapa + siete lineas mas alla del corredor
+C 0x1aeb guarda A en el otro juego: la linea del rival
+C 0x1aec guarda HL: hace falta para otra cosa (la linea del rival)
+C 0x1aed la linea del rival
+C 0x1af0 la linea, byte alto
+C 0x1af3 quita el acarreo antes de restar
+C 0x1af4 la linea del corredor en el mapa - BC
+C 0x1af6 HL otra vez, como en 0x1AEC
+C 0x1af7 no: adelante, a 0x1B06: la cifra de la posicion
+C 0x1af9 10: para sumarlo
+C 0x1afc IX, 10 mas: a lo que sigue
+C 0x1afe recupera el A guardado
+C 0x1b00 0x0A?
+C 0x1b02 no: atras, a 0x1AEB: la linea del rival
+C 0x1b05 guarda A en el otro juego: la cifra de la posicion
+C 0x1b06 recupera el A guardado: la cifra de la posicion
+C 0x1b07 A + 0x30
+C 0x1b09 la cifra de la posicion
+C 0x1b0d guarda la columna del rival
+C 0x1b14 cifras de 8 por 16, hasta un 0xFF
+C 0x1b17 fin de la_posicion
+C 0x1b1a 0xFF, para el estado del enlace
+C 0x1b1c el cable: como se usan los puertos
+C 0x1b1e el cable: avisos
+C 0x1b20 0x3F, para el estado del enlace
+C 0x1b22 el cable: como se usan los puertos
+C 0x1b24 0x3F, para el estado del enlace + 1
+C 0x1b25 guarda el estado del enlace
+C 0x1b2a el cable: hacia donde va
+C 0x1b2c el cable: hacia donde va
+C 0x1b2e fin de abre_el_enlace
+C 0x1b2f el numero se escribe aqui desde 0x1B25 y 0x1B50: el cable: como se usan los puertos
+C 0x1b31 los avisos del cable
+C 0x1b33 A, comparado, bit a bit, con el numero se escribe aqui desde
+C 0x1b34 el bit 0 dice si llega algo
+C 0x1b35 si: adelante, a 0x1B4F: se lo guarda dentro de la propia rutina
+C 0x1b37 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b3b 0xB4: recibe un trozo de memoria
+C 0x1b3d si: 0xB4
+C 0x1b3f 0xB7: cambia la pagina del Spectrum de 128 KB
+C 0x1b41 si: 0xB7
+C 0x1b43 0xB6: manda un trozo de memoria
+C 0x1b45 si: 0xB6
+C 0x1b47 0xBB: dice por donde va el programa
+C 0x1b49 si: 0xBB
+C 0x1b4b 0xB5: salta a una direccion
+C 0x1b4d si: 0xB5
+C 0x1b50 se lo guarda dentro de la propia rutina
+C 0x1b53 fin de mira_el_enlace
+C 0x1b54 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b58 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b5f guarda BC: se saca mas adelante, en otra parte
+C 0x1b60 salta a donde diga HL
+C 0x1b61 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b65 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b69 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b6d por el puerto 0x1F, con aviso en 0x3F
+C 0x1b71 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b75 HL al byte siguiente, para la proxima
+C 0x1b76 BC, una vuelta menos
+C 0x1b77 queda algo en BC?
+C 0x1b78 cero si los dos bytes de BC lo son
+C 0x1b79 no: atras, a 0x1B71: por el puerto 0x1F, con aviso
+C 0x1b7b atras, a 0x1B4F: se lo guarda dentro de la propia rutina
+C 0x1b7d por el puerto 0x1F, con aviso en 0x3F
+C 0x1b85 atras, a 0x1B4F: se lo guarda dentro de la propia rutina
+C 0x1b87 de recibir a mandar
+C 0x1b8b por el puerto 0x1F, con aviso en 0x3F
+C 0x1b8f por el puerto 0x1F, con aviso en 0x3F
+C 0x1b92 otra vez a la escucha
+C 0x1b94 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b98 por el puerto 0x1F, con aviso en 0x3F
+C 0x1b9c por el puerto 0x1F, con aviso en 0x3F
+C 0x1ba0 por el puerto 0x1F, con aviso en 0x3F
+C 0x1ba4 de recibir a mandar
+C 0x1ba7 lee el byte que toca: por el puerto 0x1F, con aviso
+C 0x1ba8 por el puerto 0x1F, con aviso en 0x3F
+C 0x1bab HL al byte siguiente, para la proxima
+C 0x1bac BC, una vuelta menos
+C 0x1bad queda algo en BC?
+C 0x1bae cero si los dos bytes de BC lo son
+C 0x1baf no: atras, a 0x1BA7: por el puerto 0x1F, con aviso
+C 0x1bb3 el cable: hacia donde va
+C 0x1bb5 el cable: hacia donde va
+C 0x1bb8 A, con los bits de 0x40 del reves
+C 0x1bba el cable: avisos
+C 0x1bbc A, con los bits de 0x80 del reves
+C 0x1bbf atras, a 0x1B4F: se lo guarda dentro de la propia rutina
+C 0x1bc1 el cable: avisos
+C 0x1bc4 A: gira a la derecha
+C 0x1bc5 si: de recibir a mandar
+C 0x1bc9 el cable: hacia donde va
+C 0x1bcc el cable: hacia donde va
+C 0x1bcf A, con los bits de 0x41 del reves
+C 0x1bd2 fin de enlace_se_da_la_vuelta
+C 0x1bd3 el cable: avisos
+C 0x1bd6 A: gira a la derecha
+C 0x1bd7 si: por el puerto 0x1F, con aviso en 0x3F
+C 0x1bd9 el cable de la maquina de desarrollo: datos
+C 0x1bdd el cable: avisos
+C 0x1bdf A, con los bits de 0x81 del reves
+C 0x1be2 fin de recibe_un_byte
+C 0x1be3 el cable de la maquina de desarrollo: datos
+C 0x1be6 el cable: avisos
+C 0x1be8 A, con los bits de 0x81 del reves
+C 0x1beb el cable: avisos
+C 0x1bee A: gira a la derecha
+C 0x1bef no: atras, a 0x1BEB: el cable: avisos
+C 0x1bf1 fin de manda_un_byte
+C 0x1bf2 programa los puertos 0x1F, 0x3F, 0x5F y 0x7F
+C 0x1bf5 en 0x0038
+C 0x1bf8 SCREEN 2, con la VRAM limpia
+C 0x1bfd el color del borde
+C 0x1c00 1, para el jugador al que le toca
+C 0x1c02 guarda el jugador al que le toca
+C 0x1c05 los tiempos que pasan de una etapa a otra
+C 0x1c08 los tiempos de los cinco
+C 0x1c0b 45 bytes
+C 0x1c0e copia los tiempos que pasan de una etapa en: los tiempos de los cinco
+C 0x1c10 PRIMER, SEGUNDO
+C 0x1c13 el reloj parcial
+C 0x1c16 nueve bytes
+C 0x1c19 9 bytes
+C 0x1c1c copia nueve bytes en: el reloj parcial
+C 0x1c1e el mapa, los letreros y el reloj
+C 0x1c21 los rivales y el corredor, a su sitio
+C 0x1c24 1, para si los relojes estan en marcha
+C 0x1c26 guarda si los relojes estan en marcha
+C 0x1c29 vuelven las interrupciones, y con ellas los relojes
+C 0x1c2a una tecla, con los relojes parados
+C 0x1c2d un bit por direccion
+C 0x1c30 bit 5 de A?
+C 0x1c32 si: atras, a 0x1A53: si los relojes estan en marcha
+C 0x1c35 guarda A y banderas mientras llama a mira_los_tuneles y pinta_la_carretera
+C 0x1c36 al llegar a un corte, salta al trozo siguiente del mapa
+C 0x1c39 la columna del corredor en el mapa
+C 0x1c3c la columna de la vista que se pinta
+C 0x1c3f 5 bytes
+C 0x1c42 copia la columna del corredor en el mapa en: la columna de la vista que se pinta
+C 0x1c44 las casillas que se ven, en la copia de la memoria
+C 0x1c47 la casilla de delante del corredor
+C 0x1c4a cada uno sigue una lista escrita
+C 0x1c4d A y banderas otra vez: hacia abajo
+C 0x1c4e hacia abajo
+C 0x1c51 las apuntadas en esta vuelta
+C 0x1c54 matorrales y muros que se pintan encima
+C 0x1c57 avisa de que la vista esta hecha y espera a que la interrupcion la ensenie
+C 0x1c5a ESPACIO empieza la etapa otra vez
+C 0x1c5d los puntos del primero de los rivales y del corredor
+C 0x1c60 cuantos rivales van por delante, mas uno
+C 0x1c63 al llegar abajo para los relojes y espera diez vueltas
+C 0x1c66 un bit por direccion
+C 0x1c69 el boton de fuego, que en la bajada no hace nada mas
+C 0x1c6b y aqui se cuelga: no hay a donde volver, porque a la etapa se entra con un salto. En la reedicion de la Serie Leyenda esto ya no esta
+C 0x1c6c los mandos
+C 0x1c72 guarda la energia
+C 0x1c75 A a cero, para la velocidad del corredor
+C 0x1c76 guarda la velocidad del corredor
+C 0x1c79 guarda la cuenta de la posicion
+C 0x1c7c guarda si esta vuelta va mas despacio
+C 0x1c7f guarda si esta dentro del tunel
+C 0x1c82 guarda la cuenta para pararse
+C 0x1c85 8, para el rumbo del corredor
+C 0x1c87 guarda el rumbo del corredor
+C 0x1c8a 0xFF, para el rumbo al que rebota
+C 0x1c8c guarda el rumbo al que rebota
+C 0x1c92 guarda la columna del corredor en el mapa
+C 0x1c98 guarda la linea del corredor en el mapa
+C 0x1c9b la columna del corredor en el mapa, con decimales
+C 0x1c9e el sitio recordado
+C 0x1ca1 8 bytes
+C 0x1ca4 copia la columna del corredor en el mapa en: el sitio recordado
+C 0x1ca6 la columna del corredor en el mapa, con decimales
+C 0x1ca9 el sitio recordado la vez anterior
+C 0x1cac 8 bytes
+C 0x1caf copia la columna del corredor en el mapa en: el sitio recordado la vez anterior
+C 0x1cb1 trece, de diez bytes
+C 0x1cb4 trece, de diez bytes
+C 0x1cb7 130 bytes
+C 0x1cba copia trece, de diez bytes en: trece, de diez bytes
+C 0x1cbc A a cero, para la cuenta de vueltas
+C 0x1cbd guarda la cuenta de vueltas
+C 0x1cc0 fin de principio_de_la_bajada
+C 0x1cc3 la velocidad del corredor
+C 0x1cc6 es cero? (la velocidad del corredor)
+C 0x1cc7 no: adelante, a 0x1CCD: el rumbo del corredor
+C 0x1cc9 quita el bit 0 de E
+C 0x1ccb quita el bit 1 de E
+C 0x1ccd el rumbo del corredor
+C 0x1cd1 A: solo los bits de 3
+C 0x1cd3 guarda A en el otro juego: los mandos de la vuelta anterior
+C 0x1cd4 los mandos de la vuelta anterior
+C 0x1cd7 los mandos de la vuelta anterior: 2?
+C 0x1cd9 si: adelante, a 0x1CDF
+C 0x1cdb quita el bit 0 del rumbo del corredor
+C 0x1cdd adelante, a 0x1CE5: los mandos de la vuelta anterior
+C 0x1cdf lee el rumbo del corredor
+C 0x1ce0 el rumbo del corredor: 0x0A?
+C 0x1ce2 no: adelante, a 0x1CE5: los mandos de la vuelta anterior
+C 0x1ce4 el rumbo del corredor + 1
+C 0x1ce5 recupera el A guardado: los mandos de la vuelta anterior
+C 0x1ce6 guarda los mandos de la vuelta anterior
+C 0x1ce9 lee el rumbo del corredor
+C 0x1cea bit 1 de E?
+C 0x1cec no: adelante, a 0x1CF4: seis, lo mas a la derecha
+C 0x1cee diez es lo mas que gira a la izquierda de quien mira
+C 0x1cf0 ya no gira mas
+C 0x1cf4 bit 0 de E?
+C 0x1cf6 no: adelante, a 0x1CFE: dieciseis rumbos
+C 0x1cf8 seis, lo mas a la derecha
+C 0x1cfa ya no gira mas
+C 0x1cfe dieciseis rumbos
+C 0x1d00 lo guarda donde apunta HL: dieciseis rumbos
+C 0x1d02 la velocidad del corredor
+C 0x1d05 lee la velocidad del corredor
+C 0x1d06 bit 3 de E?
+C 0x1d08 no: adelante, a 0x1D13: cuesta abajo: acelera sin tocar nada
+C 0x1d0a mira si A es cero
+C 0x1d0b si: adelante, a 0x1D13: cuesta abajo: acelera sin tocar nada
+C 0x1d0d arriba es el freno
+C 0x1d0f segun el signo, adelante
+C 0x1d12 A a cero, y sin acarreo
+C 0x1d13 cuesta abajo: acelera sin tocar nada
+C 0x1d15 bit 2 de E?
+C 0x1d17 no: adelante, a 0x1D1B: 0x3F es el tope
+C 0x1d19 abajo, todavia mas
+C 0x1d1b 0x3F es el tope
+C 0x1d1d si: adelante, a 0x1D21
+C 0x1d1f 0x3F, para guardarlo en la velocidad del corredor
+C 0x1d21 lo guarda en la velocidad del corredor
+C 0x1d22 0x3F, para guardarlo en la velocidad del corredor, a B
+C 0x1d23 0x3F, para guardarlo en la velocidad del corredor: solo los bits de 0x30
+C 0x1d25 quita el bit 0 de D
+C 0x1d27 0x3F, junto con D
+C 0x1d28 dos bytes por etapa
+C 0x1d29 lo que avanza por rumbo, a cuatro velocidades
+C 0x1d2c HL + A, sin tocar otros registros: lo que avanza por rumbo, a cuatro velocidades
+C 0x1d2d L, ya sumado
+C 0x1d2e el acarreo pasa a H
+C 0x1d2f sin contar L dos veces
+C 0x1d30 H, ya sumado: HL listo
+C 0x1d31 HL pasa a IX
+C 0x1d32 y ya esta en IX
+C 0x1d34 lo que avanza de lado
+C 0x1d37 H a cero, para multiplicar solo L
+C 0x1d39 H a cero, para multiplicar solo L, a B
+C 0x1d3a bit 7 de lo que avanza de lado?
+C 0x1d3c no: adelante, a 0x1D41: la columna del corredor en el mapa
+C 0x1d41 HL x 2, y quedan 2
+C 0x1d42 HL x 2, y quedan 1
+C 0x1d43 HL x 2, y ya esta
+C 0x1d44 HL pasa a DE, y al reves
+C 0x1d45 la columna del corredor en el mapa, con decimales
+C 0x1d48 la columna, byte alto
+C 0x1d4b la columna del corredor en el mapa + DE
+C 0x1d4c la columna, byte alto + B
+C 0x1d4d guarda la columna del corredor en el mapa, con decimales
+C 0x1d50 guarda la columna, byte alto
+C 0x1d53 lo que avanza de arriba abajo
+C 0x1d56 H a cero, para multiplicar solo L
+C 0x1d58 H a cero, para multiplicar solo L, a B
+C 0x1d59 bit 7 de lo que avanza de arriba abajo?
+C 0x1d5b no: adelante, a 0x1D60: la linea del corredor en el mapa
+C 0x1d60 HL x 2, y quedan 2
+C 0x1d61 HL x 2, y quedan 1
+C 0x1d62 HL x 2, y ya esta
+C 0x1d63 HL pasa a DE, y al reves
+C 0x1d64 la linea del corredor en el mapa, con decimales
+C 0x1d67 la linea, byte alto
+C 0x1d6a la linea del corredor en el mapa + DE
+C 0x1d6b la linea, byte alto + B
+C 0x1d6c guarda la linea del corredor en el mapa, con decimales
+C 0x1d6f guarda la linea, byte alto
+C 0x1d72 lo andado para el pedaleo
+C 0x1d75 lo andado para el pedaleo + DE
+C 0x1d76 lo andado para el pedaleo, byte alto, a A
+C 0x1d77 lo andado para el pedaleo, byte alto: 3?
+C 0x1d79 si: adelante, a 0x1D7D: lo andado para el pedaleo
+C 0x1d7d guarda lo andado para el pedaleo
+C 0x1d80 el rumbo del corredor
+C 0x1d83 cual de los dibujos
+C 0x1d86 HL + A, sin tocar otros registros: cual de los dibujos
+C 0x1d87 L, ya sumado
+C 0x1d88 el acarreo pasa a H
+C 0x1d89 sin contar L dos veces
+C 0x1d8a H, ya sumado: HL listo
+C 0x1d8c el rumbo del corredor
+C 0x1d8f bit 0 del rumbo del corredor?
+C 0x1d91 si: adelante, a 0x1D98: B, que figura
+C 0x1d93 el paso del pedaleo
+C 0x1d96 el paso del pedaleo + B
+C 0x1d9c B, que figura
+C 0x1d9f vuelven las interrupciones, y con ellas los relojes
+C 0x1da0 fin de mueve_al_corredor
+C 0x1da1 guarda HL: hace falta para otra cosa (la columna del corredor en el mapa)
+C 0x1da2 la columna del corredor en el mapa
+C 0x1da5 HL, al byte de antes de la columna del corredor en el mapa
+C 0x1da6 guarda la columna del corredor en el mapa
+C 0x1da9 HL otra vez, como en 0x1DA1
+C 0x1dab fin de mas_a_la_izquierda
+C 0x1dac guarda HL: hace falta para otra cosa (la columna del corredor en el mapa)
+C 0x1dad la columna del corredor en el mapa
+C 0x1db0 HL al byte siguiente de la columna del corredor en el mapa
+C 0x1db1 guarda la columna del corredor en el mapa
+C 0x1db4 HL otra vez, como en 0x1DAC
+C 0x1db6 fin de mas_a_la_derecha
+C 0x1db8 la columna del rival, uno menos
+C 0x1dbb sale de rival_a_la_izquierda si no hay acarreo: la columna del rival, uno menos
+C 0x1dbc la columna, byte alto, uno menos
+C 0x1dbf fin de rival_a_la_izquierda
+C 0x1dc1 la columna del rival, uno mas
+C 0x1dc4 sale de rival_a_la_derecha si no hay acarreo: la columna del rival, uno mas
+C 0x1dc5 la columna, byte alto, uno mas
+C 0x1dc8 fin de rival_a_la_derecha
+C 0x1ebe cuantas figuras hay apuntadas
+C 0x1ec1 lee cuantas figuras hay apuntadas
+C 0x1ec2 cuantas figuras hay apuntadas + 1
+C 0x1ec3 x 4: cuantas figuras hay apuntadas
+C 0x1ec4 dos bytes por etapa
+C 0x1ec5 figura, columna, linea y un byte sin usar
+C 0x1ec8 HL + A, sin tocar otros registros: figura, columna, linea y un byte sin usar
+C 0x1ec9 L, ya sumado
+C 0x1eca el acarreo pasa a H
+C 0x1ecb sin contar L dos veces
+C 0x1ecc H, ya sumado: HL listo
+C 0x1ece HL al byte siguiente, que es el que toca
+C 0x1ed0 HL al byte siguiente, que es el que toca
+C 0x1ed2 fin de apunta_una_figura
+C 0x1ed3 cuantas figuras hay apuntadas
+C 0x1ed6 lee cuantas figuras hay apuntadas
+C 0x1ed7 mira si A es cero
+C 0x1ed8 sale de pinta_las_figuras si es cero
+C 0x1ed9 0, en cuantas figuras hay apuntadas
+C 0x1edb sin interrupciones mientras: figura, columna, linea y un byte sin usar
+C 0x1edc figura, columna, linea y un byte sin usar
+C 0x1edf guarda A y banderas mientras llama a pinta_un_ciclista
+C 0x1ee0 B, de figura, columna, linea y un byte sin usar
+C 0x1ee1 HL al byte siguiente de figura, columna, linea y un byte sin usar
+C 0x1ee2 E, byte bajo de figura, columna, linea y un byte sin usar
+C 0x1ee3 HL al byte siguiente de figura, columna, linea y un byte sin usar
+C 0x1ee4 D, byte alto de figura, columna, linea y un byte sin usar
+C 0x1ee5 HL al byte siguiente de figura, columna, linea y un byte sin usar
+C 0x1ee6 HL al byte siguiente de figura, columna, linea y un byte sin usar
+C 0x1ee7 figura, columna, linea y un byte sin usar: x 2
+C 0x1ee9 figura, columna, linea y un byte sin usar, a A
+C 0x1eea figura, columna, linea y un byte sin usar: solo los bits de 2
+C 0x1eec figura, columna, linea y un byte sin usar: gira a la derecha
+C 0x1eed figura, junto con figura
+C 0x1eee figura, columna, linea y un byte sin usar, a B
+C 0x1eef guarda HL mientras llama a pinta_un_ciclista
+C 0x1ef0 24 por 24 puntos, recortado en los bordes
+C 0x1ef3 HL otra vez, como en 0x1EEF
+C 0x1ef4 A y banderas otra vez, como en 0x1EDF
+C 0x1ef6 no: atras, a 0x1EDF
+C 0x1ef8 fin de pinta_las_figuras
+C 0x1f4a la esquina de la vista
+C 0x1f4d la esquina de la vista, byte bajo, a A
+C 0x1f4e la esquina de la vista, byte bajo: solo los bits de 3
+C 0x1f50 la esquina de la vista, byte bajo, a B
+C 0x1f51 la esquina de la vista, byte alto, a A
+C 0x1f52 la esquina de la vista, byte alto: solo los bits de 3
+C 0x1f54 la esquina de la vista, byte alto + la esquina de la vista, byte alto
+C 0x1f55 y otra vez por dos
+C 0x1f56 y otra vez por dos
+C 0x1f57 y otra vez por dos
+C 0x1f58 y otra vez por dos
+C 0x1f59 y se le suma B, para llegar al sitio
+C 0x1f5a dos bytes que nadie usa
+C 0x1f5d HL + A, sin tocar otros registros: dos bytes que nadie usa
+C 0x1f5e L, ya sumado
+C 0x1f5f el acarreo pasa a H
+C 0x1f60 sin contar L dos veces
+C 0x1f61 H, ya sumado: HL listo
+C 0x1f62 HL pasa a DE, y al reves
+C 0x1f63 0x00EB: a lo que se suma
+C 0x1f66 0x00EB: a lo que se suma + DE
+C 0x1f67 0x70, para E en 0x00EB: a lo que se suma
+C 0x1f6c 0x78, a comparar con 0x00EB: a lo que se suma
+C 0x1f6e 0x78, contra 0x00EB: a lo que se suma
+C 0x1f6f no: adelante, a 0x1F72
+C 0x1f71 guarda E en 0x00EB: a lo que se suma
+C 0x1f72 HL al byte siguiente, que es el que toca
+C 0x1f73 0x78, contra 0x00EB: a lo que se suma
+C 0x1f74 no: adelante, a 0x1F77
+C 0x1f76 guarda E en 0x00EB: a lo que se suma
+C 0x1f77 HL al byte siguiente, que es el que toca
+C 0x1f78 0x78, contra 0x00EB: a lo que se suma
+C 0x1f79 no: adelante, a 0x1F7C
+C 0x1f7b guarda E en 0x00EB: a lo que se suma
+C 0x1f7c 0x00EB: a lo que se suma + BC
+C 0x1f7d 0x78, contra 0x00EB: a lo que se suma
+C 0x1f7e no: adelante, a 0x1F81
+C 0x1f80 guarda E en 0x00EB: a lo que se suma
+C 0x1f81 HL al byte siguiente, que es el que toca
+C 0x1f82 0x78, contra 0x00EB: a lo que se suma
+C 0x1f83 no: adelante, a 0x1F86
+C 0x1f85 guarda E en 0x00EB: a lo que se suma
+C 0x1f86 HL al byte siguiente, que es el que toca
+C 0x1f87 0x78, contra 0x00EB: a lo que se suma
+C 0x1f88 no: adelante, a 0x1F8B
+C 0x1f8a guarda E en 0x00EB: a lo que se suma
+C 0x1f8b 0x00EB: a lo que se suma + BC
+C 0x1f8c 0x78, contra 0x00EB: a lo que se suma
+C 0x1f8d no: adelante, a 0x1F90
+C 0x1f8f guarda E en 0x00EB: a lo que se suma
+C 0x1f90 HL al byte siguiente, que es el que toca
+C 0x1f91 0x78, contra 0x00EB: a lo que se suma
+C 0x1f92 no: adelante, a 0x1F95
+C 0x1f94 guarda E en 0x00EB: a lo que se suma
+C 0x1f95 HL al byte siguiente, que es el que toca
+C 0x1f96 0x78, contra 0x00EB: a lo que se suma
+C 0x1f97 no: adelante, a 0x1F9A
+C 0x1f99 guarda E en 0x00EB: a lo que se suma
+C 0x1f9a 0x00EB: a lo que se suma + BC
+C 0x1f9b fin de corredor_de_amarillo
+C 0x1f9c la esquina de la vista
+C 0x1f9f la esquina de la vista, byte bajo, a A
+C 0x1fa0 la esquina de la vista, byte bajo: solo los bits de 3
+C 0x1fa2 la esquina de la vista, byte bajo, a B
+C 0x1fa3 la esquina de la vista, byte alto, a A
+C 0x1fa4 la esquina de la vista, byte alto: solo los bits de 3
+C 0x1fa6 la esquina de la vista, byte alto + la esquina de la vista, byte alto
+C 0x1fa7 y otra vez por dos
+C 0x1fa8 y otra vez por dos
+C 0x1fa9 y otra vez por dos
+C 0x1faa y otra vez por dos
+C 0x1fab y se le suma B, para llegar al sitio
+C 0x1fac dos bytes que nadie usa
+C 0x1faf HL + A, sin tocar otros registros: dos bytes que nadie usa
+C 0x1fb0 L, ya sumado
+C 0x1fb1 el acarreo pasa a H
+C 0x1fb2 sin contar L dos veces
+C 0x1fb3 H, ya sumado: HL listo
+C 0x1fb4 HL pasa a DE, y al reves
+C 0x1fb5 0x00EC: a lo que se suma
+C 0x1fb8 0x00EC: a lo que se suma + DE
+C 0x1fb9 guarda el sitio del corredor en los colores
+C 0x1fbc A a cero, para si va por fuera de la carretera
+C 0x1fbe guarda si va por fuera de la carretera
+C 0x1fc1 64: para sumarlo
+C 0x1fc4 0x00EC: a lo que se suma + 64
+C 0x1fc5 el rumbo del corredor
+C 0x1fc8 el rumbo del corredor - 6
+C 0x1fca el rumbo del corredor: entre 2
+C 0x1fcc el rumbo del corredor, a C
+C 0x1fcd 0x00EC: a lo que se suma, byte bajo, a A
+C 0x1fce 0x00EC: a lo que se suma, byte bajo - el rumbo del corredor
+C 0x1fcf 0x00EC - el rumbo del corredor, a L
+C 0x1fd2 si no es carretera, se cae y va al ultimo sitio recordado
+C 0x1fd6 guarda lo que ha tocado en la cuneta
+C 0x1fd9 si se acaba de caer
+C 0x1fdc lee si se acaba de caer
+C 0x1fdd si se acaba de caer: es cero?
+C 0x1fde no: pide la parada
+C 0x1fe2 mira si A es cero
+C 0x1fe3 sale de mira_la_cuneta si no es cero
+C 0x1fe4 si: cada ocho lineas, por si se cae
+C 0x1fe6 dieciseis menos, sin bajar de dieciseis
+C 0x1fe9 solo ha tocado por un lado
+C 0x1feb no: adelante, a 0x1FFB: el rumbo del corredor
+C 0x1fed el rumbo del corredor
+C 0x1ff0 el rumbo del corredor: 8?
+C 0x1ff2 sale de mira_la_cuneta si es menor (el rumbo del corredor)
+C 0x1ff3 el rumbo, en el espejo
+C 0x1ff5 el rumbo del corredor: solo los bits de 0x0F
+C 0x1ff7 guarda el rumbo al que rebota
+C 0x1ffa fin de mira_la_cuneta
+C 0x1ffb 1?
+C 0x1ffd no: adelante, a 0x200D: el rumbo del corredor
+C 0x1fff el rumbo del corredor
+C 0x2002 el rumbo del corredor: 8?
+C 0x2004 sale de mira_la_cuneta si es mayor o igual (el rumbo del corredor)
+C 0x2005 el rumbo del corredor, con el signo cambiado
+C 0x2007 el rumbo del corredor: solo los bits de 0x0F
+C 0x2009 guarda el rumbo al que rebota
+C 0x200c fin de mira_la_cuneta
+C 0x200d de doble en doble, hasta por 4
+C 0x200e de doble en doble, hasta por 4
+C 0x2010 el rumbo del corredor
+C 0x2013 el rumbo del corredor: solo los bits de 0x0C
+C 0x2015 el rumbo del corredor: gira a la derecha
+C 0x2016 el rumbo del corredor: gira a la derecha
+C 0x2017 el rumbo del corredor, junto con D
+C 0x2018 por las casillas tocadas y el cuadrante
+C 0x201b HL + A, sin tocar otros registros: por las casillas tocadas y el cuadrante
+C 0x201c L, ya sumado
+C 0x201d el acarreo pasa a H
+C 0x201e sin contar L dos veces
+C 0x201f H, ya sumado: HL listo
+C 0x2020 lee el byte que toca: el rumbo al que rebota
+C 0x2021 guarda el rumbo al que rebota
+C 0x2024 fin de mira_la_cuneta
+C 0x2025 la linea del corredor en el mapa
+C 0x2028 lee la linea del corredor en el mapa
+C 0x2029 solo cada ocho lineas
+C 0x202b sale de recuerda_el_sitio si no es cero: solo cada ocho lineas
+C 0x202c lee la linea del corredor en el mapa
+C 0x202d la ultima linea recordada
+C 0x2030 la linea del corredor en el mapa, contra la ultima linea recordada
+C 0x2031 sale de recuerda_el_sitio si es igual
+C 0x2032 guarda DE: el bucle lo gasta
+C 0x2033 guarda BC: el bucle lo gasta
+C 0x2034 lo guarda en la ultima linea recordada
+C 0x2035 el sitio recordado
+C 0x2038 el sitio recordado la vez anterior
+C 0x203b 7 bytes
+C 0x203e copia el sitio recordado en: el sitio recordado la vez anterior
+C 0x2040 la columna del corredor en el mapa, con decimales
+C 0x2043 el sitio recordado
+C 0x2046 7 bytes
+C 0x2049 copia la columna del corredor en el mapa en: el sitio recordado
+C 0x204b BC otra vez, como en 0x2033
+C 0x204c DE otra vez, como en 0x2032
+C 0x204d fin de recuerda_el_sitio
+C 0x2061 0, en si se acaba de caer
+C 0x2063 una vuelta mas antes de pararse, para que se vea
+C 0x2065 guarda la cuenta para pararse
+C 0x2068 fin de se_ha_caido
+C 0x2069 la cuenta para pararse
+C 0x206c lee la cuenta para pararse
+C 0x206d mira si A es cero
+C 0x206e sale de espera_tras_la_caida si es cero
+C 0x206f la cuenta para pararse - 1
+C 0x2070 sale de espera_tras_la_caida si no es cero
+C 0x2071 A a cero, para la cuenta para pararse
+C 0x2072 guarda la cuenta para pararse
+C 0x2075 los relojes se paran mientras tanto
+C 0x2078 todas
+C 0x207b hasta que no se pulsa algo no sigue
+C 0x207e 1, para si los relojes estan en marcha
+C 0x2080 guarda si los relojes estan en marcha
+C 0x2083 fin de espera_tras_la_caida
+C 0x2087 lee el byte que toca: con brillo es carretera
+C 0x2088 con brillo es carretera
+C 0x208a sale de mira_una_casilla si no es cero: con brillo es carretera
+C 0x208e dos menos, sin bajar de dieciseis
+C 0x2091 1, para si va por fuera de la carretera
+C 0x2093 guarda si va por fuera de la carretera
+C 0x2096 3, para un sonido que nadie toca
+C 0x2098 guarda un sonido que nadie toca
+C 0x209e guarda HL: el bucle lo gasta
+C 0x209f guarda DE, que saldra en BC
+C 0x20a0 guarda BC, que saldra en DE
+C 0x20a1 el penultimo sitio recordado, no el ultimo
+C 0x20a4 la columna del corredor en el mapa, con decimales
+C 0x20a7 7 bytes
+C 0x20aa copia el sitio recordado la vez anterior en: la columna del corredor en el mapa
+C 0x20ac 1, para si se acaba de caer
+C 0x20ae guarda si se acaba de caer
+C 0x20b1 DE, con lo que habia en BC
+C 0x20b2 BC, con lo que habia en DE
+C 0x20b3 HL otra vez, como en 0x209E
+C 0x20b4 fin de mira_una_casilla
+C 0x20b5 guarda A y banderas: hace falta para otra cosa (la velocidad del corredor)
+C 0x20b6 la velocidad del corredor
+C 0x20b9 la velocidad del corredor - 0x10
+C 0x20bb la velocidad del corredor: 0x10?
+C 0x20bd no: adelante, a 0x20C1: la velocidad del corredor
+C 0x20bf 0x10, para la velocidad del corredor
+C 0x20c1 guarda la velocidad del corredor
+C 0x20c4 A y banderas otra vez, como en 0x20B5
+C 0x20c5 fin de frena_mucho
+C 0x20c6 guarda A y banderas: hace falta para otra cosa (la velocidad del corredor)
+C 0x20c7 la velocidad del corredor
+C 0x20ca la velocidad del corredor - 2
+C 0x20cc la velocidad del corredor: 0x10?
+C 0x20ce no: adelante, a 0x20D2: la velocidad del corredor
+C 0x20d0 0x10, para la velocidad del corredor
+C 0x20d2 guarda la velocidad del corredor
+C 0x20d5 A y banderas otra vez, como en 0x20C6
+C 0x20d6 fin de frena_un_poco
+C 0x211a la linea del corredor en el mapa
+C 0x211d seis
+C 0x2121 6 vueltas
+C 0x2123 guarda HL: hace falta para otra cosa (la linea donde se corta)
+C 0x2124 la linea donde se corta
+C 0x2127 la linea, byte alto
+C 0x212a quita el acarreo antes de restar
+C 0x212b la linea del corredor en el mapa - DE
+C 0x212d HL otra vez: si es el interior del tunel
+C 0x212e no: adelante, a 0x2151
+C 0x2130 si es el interior del tunel
+C 0x2133 si esta dentro del tunel
+C 0x2136 lo guarda en si esta dentro del tunel
+C 0x2137 la linea a la que pasa
+C 0x213a la linea nueva, byte alto
+C 0x213d guarda la linea del corredor en el mapa
+C 0x2140 la columna del corredor en el mapa
+C 0x2143 lo que se corre de lado
+C 0x2146 lo que se corre, byte alto
+C 0x2149 la columna del corredor en el mapa + BC
+C 0x214a guarda la columna del corredor en el mapa
+C 0x214d apaga casillas al azar y luego las que queden
+C 0x2150 fin de mira_los_tuneles
+C 0x2151 7: para sumarlo
+C 0x2154 IX, 7 mas: a lo que sigue
+C 0x2156 repite desde 0x2123, 6 vueltas: la linea donde se corta
+C 0x2158 fin de mira_los_tuneles
+C 0x2159 guarda IX: hace falta para otra cosa (la linea del rival)
+C 0x215b la linea del rival
+C 0x215e la linea, byte alto
+C 0x2161 7 menos, al sumarlo
+C 0x2164 HL + 7 menos, al sumarlo
+C 0x2165 seis
+C 0x2169 6 vueltas
+C 0x216b guarda HL: hace falta para otra cosa (la linea donde se corta)
+C 0x216c la linea donde se corta
+C 0x216f la linea, byte alto
+C 0x2172 quita el acarreo antes de restar
+C 0x2173 7 menos, al sumarlo - DE
+C 0x2175 HL otra vez: la linea a la que pasa
+C 0x2176 no: adelante, a 0x219E
+C 0x2178 la linea a la que pasa
+C 0x217b la linea nueva, byte alto
+C 0x217e 7: para sumarlo
+C 0x2181 HL + 7
+C 0x2182 guarda la linea del rival
+C 0x2185 guarda la linea, byte alto
+C 0x2188 lo que se corre de lado
+C 0x218b lo que se corre, byte alto
+C 0x218e la columna del rival
+C 0x2191 la columna, byte alto
+C 0x2194 HL + DE
+C 0x2195 guarda la columna del rival
+C 0x2198 guarda la columna, byte alto
+C 0x219b IX otra vez, como en 0x2159
+C 0x219d fin de tunel_para_un_rival
+C 0x219e 7: para sumarlo
+C 0x21a1 IX, 7 mas: a lo que sigue
+C 0x21a3 repite desde 0x216B, 6 vueltas: la linea donde se corta
+C 0x21a5 saca IX, que se guardo antes de llegar aqui
+C 0x21a7 fin de tunel_para_un_rival
+C 0x21d2 quince
+C 0x21d6 15 vueltas
+C 0x21d8 guarda BC mientras llama a esta_a_la_vista y pinta_una_figura
+C 0x21d9 con acarreo si no se ve
+C 0x21dc si: adelante, a 0x21FF
+C 0x21de x 8: con acarreo si no se ve
+C 0x21df x 8: con acarreo si no se ve
+C 0x21e0 x 8: con acarreo si no se ve
+C 0x21e2 guarda A en el otro juego
+C 0x21e3 x 8: con acarreo si no se ve
+C 0x21e4 x 8: con acarreo si no se ve
+C 0x21e5 x 8: con acarreo si no se ve
+C 0x21e7 tres
+C 0x21ea cual de los tres dibujos
+C 0x21ed x 4: cual de los tres dibujos
+C 0x21ee x 4: cual de los tres dibujos
+C 0x21ef HL + A, sin tocar otros registros: tres
+C 0x21f0 L, ya sumado
+C 0x21f1 el acarreo pasa a H
+C 0x21f2 sin contar L dos veces
+C 0x21f3 H, ya sumado: HL listo
+C 0x21f4 C, byte bajo de la direccion leida
+C 0x21f5 HL al byte siguiente, que es el que toca
+C 0x21f6 B, byte alto de la direccion leida
+C 0x21f7 HL al byte siguiente, que es el que toca
+C 0x21f8 lee el byte que toca
+C 0x21f9 HL al byte siguiente, que es el que toca
+C 0x21fc de C bytes por B lineas, recortada en los bordes
+C 0x21ff 5: para sumarlo
+C 0x2202 IY, 5 mas: a lo que sigue
+C 0x2204 BC otra vez, como en 0x21D8
+C 0x2205 repite desde 0x21D8, 15 vueltas: con acarreo si no se ve
+C 0x2207 fin de lo_que_tapa_a_los_ciclistas
+C 0x227e borra los puntos y pone el color A
+C 0x2281 4 por 15, del Spectrum
+C 0x228b los del Spectrum, pasados a los del MSX
+C 0x228e 32 por 4, del Spectrum
+C 0x2298 los del Spectrum, pasados a los del MSX
+C 0x229b 5 por 2 casillas
+C 0x22a6 D filas de E casillas, de la memoria a la VRAM
+C 0x22a9 6 por 2 casillas
+C 0x22b4 D filas de E casillas, de la memoria a la VRAM
+C 0x22bf cifras de 8 por 16, hasta un 0xFF
+C 0x22c2 6 casillas, y lo que sobra
+C 0x22cd D filas de E casillas, de la memoria a la VRAM
+C 0x22d0 4 por 15 casillas
+C 0x22db D filas de E casillas, de la memoria a la VRAM
+C 0x22de tres, de 16 por 16
+C 0x22e7 BC bytes de HL a DE
+C 0x22ea fin de pinta_el_marcador
+C 0x26bf apaga casillas al azar y luego las que queden
+C 0x26c2 el tiempo y los letreros
+C 0x26c5 cuantos juegan de verdad
+C 0x26c8 el jugador al que le toca
+C 0x26cb cuantos jugadores hay, contra el jugador al que le toca
+C 0x26cc guarda A y banderas mientras llama a tiempo_de_un_jugador
+C 0x26cd lee el jugador al que le toca
+C 0x26ce el jugador al que le toca + 1
+C 0x26cf DE, donde esta el del jugador A
+C 0x26d2 el reloj total
+C 0x26d5 9 bytes
+C 0x26d8 copia el reloj total
+C 0x26da A y banderas otra vez: cuantos jugadores hay
+C 0x26db no: su nombre, el marcador y la carretera
+C 0x26de cuantos jugadores hay
+C 0x26e1 cinco renglones: cuatro jugadores y COMPUTER
+C 0x26e3 si: los cinco
+C 0x26e6 cuantos jugadores hay + 1
+C 0x26e7 guarda A y banderas mientras llama a tiempo_de_un_jugador
+C 0x26e8 DE, donde esta el del jugador A
+C 0x26eb A y banderas otra vez: el quinto es COMPUTER
+C 0x26ec guarda A y banderas: el bucle lo gasta
+C 0x26ed el quinto es COMPUTER
+C 0x26ef y se lleva siempre el primer tiempo de la tabla, que es el del primer rival
+C 0x26f1 si: adelante, a 0x26F7: por nueve bytes
+C 0x26f3 a los que no juegan les toca uno cualquiera
+C 0x26f5 uno de ocho
+C 0x26f7 un numero al azar, a H
+C 0x26f8 un numero al azar + un numero al azar
+C 0x26f9 y otra vez por dos
+C 0x26fa y otra vez por dos
+C 0x26fb por nueve bytes
+C 0x26fc ocho
+C 0x26ff y se le suma L, para llegar al sitio
+C 0x2700 sigue la cuenta del sitio en la tabla
+C 0x2702 A + 0, con el acarreo
+C 0x2705 9 bytes
+C 0x2708 copia BC bytes de HL a DE
+C 0x270a A y banderas otra vez, como en 0x26EC
+C 0x270b atras, a 0x26E1: cinco renglones: cuatro jugadores y COMPUTER
+C 0x27c5 la prueba elegida, 0 la etapa completa
+C 0x27c8 es cero? (la prueba elegida, 0 la etapa completa)
+C 0x27c9 no: la S o la N
+C 0x27ce borra los puntos y pone el color A
+C 0x27d1 textos
+C 0x27d5 columna, linea y texto, hasta un 0xFF
+C 0x27e0 cifras de 8 por 16, hasta un 0xFF
+C 0x27eb cifras de 8 por 16, hasta un 0xFF
+C 0x27f6 cifras de 8 por 16, hasta un 0xFF
+C 0x2801 cifras de 8 por 16, hasta un 0xFF
+C 0x280c cifras de 8 por 16, hasta un 0xFF
+C 0x280f todas
+C 0x2812 cualquiera
+C 0x2815 A a cero, para borra los puntos y pone el color A
+C 0x2816 borra los puntos y pone el color A
+C 0x2819 textos
+C 0x281d columna, linea y texto, hasta un 0xFF
+C 0x2822 la fila A, entera
+C 0x2825 A: solo los bits de 1
+C 0x2827 si: con los tiempos que traian
+C 0x282c la fila A, entera
+C 0x282f A: solo los bits de 8
+C 0x2831 si: guarda los tiempos donde la cinta no los pisa
+C 0x2834 atras, a 0x2820: la fila A, entera
+C 0x2838 de doble en doble, hasta por 8
+C 0x2839 de doble en doble, hasta por 8
+C 0x283a de doble en doble, hasta por 8
+C 0x283c los tiempos de los cinco
+C 0x283f A + los tiempos de los cinco, byte bajo
+C 0x2842 A + 0, con el acarreo
+C 0x2845 fin de tiempo_de_un_jugador
+C 0x2889 5 por 2 casillas
+C 0x2894 D filas de E casillas, de la memoria a la VRAM
+C 0x2897 6 por 2 casillas
+C 0x28a2 D filas de E casillas, de la memoria a la VRAM
+C 0x28a5 medio segundo
+C 0x28a8 para que parpadeen los demas
+C 0x28b3 D filas de E casillas, de la memoria a la VRAM
+C 0x28b6 para que parpadeen los demas
+C 0x28c1 D filas de E casillas, de la memoria a la VRAM
+C 0x28c4 para que parpadeen los demas
+C 0x28cf D filas de E casillas, de la memoria a la VRAM
+C 0x28d2 para que parpadeen los demas
+C 0x28dd D filas de E casillas, de la memoria a la VRAM
+C 0x28e0 medio segundo
+C 0x28e3 el tiempo y los letreros
+C 0x28e6 25 vueltas
+C 0x28e9 guarda BC mientras llama a hay_alguna_tecla
+C 0x28ea mira las nueve filas
+C 0x28ed BC otra vez, como en 0x28E9
+C 0x28ee no: adelante, a 0x28F3
+C 0x28f0 repite desde 0x28E8, 25 vueltas: mira las nueve filas
+C 0x28f2 fin de espera_o_tecla
+C 0x28f3 saca HL, que se guardo antes de llegar aqui
+C 0x28f4 fin de espera_o_tecla
+C 0x28f5 los tiempos de los cinco
+C 0x28f8 los tiempos que pasan de una etapa a otra
+C 0x28fb 45 bytes
+C 0x28fe copia los tiempos de los cinco en: los tiempos que pasan de una etapa
+C 0x2904 pide que pongas la cinta en marcha y se muda a 0xFF00 para leer encima de si mismo
+C 0x2907 el jugador al que le toca
+C 0x290a guarda A y banderas mientras llama a pantalla_de_un_color
+C 0x290b el jugador al que le toca - 1
+C 0x290c el jugador al que le toca, a D
+C 0x290d el jugador al que le toca + el jugador al que le toca
+C 0x290e y otra vez por dos
+C 0x290f y otra vez por dos
+C 0x2910 y se le suma D, para llegar al sitio
+C 0x2911 los tiempos que pasan de una etapa a otra
+C 0x2914 y se le suma L, para llegar al sitio
+C 0x2915 sigue la cuenta del sitio en la tabla
+C 0x2917 A + 0, con el acarreo
+C 0x291a el reloj total
+C 0x291d 9 bytes
+C 0x2920 copia BC bytes de HL a DE en: el reloj total
+C 0x2922 A a cero, para borra los puntos y pone el color A
+C 0x2923 borra los puntos y pone el color A
+C 0x2926 A y banderas otra vez, como en 0x290A
+C 0x2928 de doble en doble, hasta por 8
+C 0x2929 de doble en doble, hasta por 8
+C 0x292a de doble en doble, hasta por 8
+C 0x2931 A + 0, con el acarreo
+C 0x2934 el nombre del que corre
+C 0x2937 8 bytes
+C 0x293a copia BC bytes de HL a DE en: el nombre del que corre
+C 0x293c cuantos jugadores hay
+C 0x293f PRIMER, SEGUNDO, TERCER y CUARTO
+C 0x2943 columna, linea y texto, hasta un 0xFF
+C 0x2946 todas
+C 0x2949 cualquiera
+C 0x294c fin de dice_quien_corre
+C 0x29bb la cuenta de vueltas
+C 0x29be la cuenta de vueltas + 1
+C 0x29bf trece, de diez bytes
+C 0x29c5 guarda A y banderas mientras llama a rival_a_la_izquierda y rival_a_la_derecha
+C 0x29c6 ha llegado al final de su recorrido?
+C 0x29ca si: diez bytes mas alla
+C 0x29cd por donde va su recorrido
+C 0x29d0 su recorrido, byte alto
+C 0x29d3 HL pasa a IX
+C 0x29d4 y ya esta en IX
+C 0x29d6 las vueltas que lleva con ese mando, uno mas
+C 0x29d9 las vueltas que lleva con ese mando
+C 0x29dc las vueltas de este tramo de su recorrido
+C 0x29df los mandos de este tramo
+C 0x29e2 si: adelante, a 0x29F8: pone la marca
+C 0x29e4 IX al byte siguiente: las vueltas que lleva con ese mando, a cero
+C 0x29e6 IX al byte siguiente: las vueltas que lleva con ese mando, a cero
+C 0x29e8 las vueltas que lleva con ese mando, a cero
+C 0x29ec los mandos de este tramo
+C 0x29ef IX pasa a HL
+C 0x29f1 y ya esta en HL
+C 0x29f2 guarda por donde va su recorrido
+C 0x29f5 guarda su recorrido, byte alto
+C 0x29f8 es 0xFF?
+C 0x29fa no: adelante, a 0x2A03: la cuenta de vueltas
+C 0x29fc pone la marca: ha llegado al final de su recorrido
+C 0x2a00 diez bytes mas alla
+C 0x2a03 los mandos de este tramo, a E
+C 0x2a04 la cuenta de vueltas
+C 0x2a07 bit 0 de la cuenta de vueltas?
+C 0x2a09 no: adelante, a 0x2A0F: su rumbo y su velocidad
+C 0x2a0b quita el bit 0 de los mandos de este tramo
+C 0x2a0d quita el bit 1 de los mandos de este tramo
+C 0x2a11 los mandos de este tramo: solo los bits de 3
+C 0x2a13 no: adelante, a 0x2A17: su rumbo y su velocidad
+C 0x2a17 su rumbo y su velocidad
+C 0x2a1a su rumbo y su velocidad, solo lo comun con B
+C 0x2a1b su rumbo y su velocidad, a D
+C 0x2a1c bit 1 de los mandos de este tramo?
+C 0x2a1e no: adelante, a 0x2A26: se corre un sitio
+C 0x2a20 su rumbo y su velocidad: 0x0A?
+C 0x2a22 se corre un sitio
+C 0x2a26 bit 0 de E?
+C 0x2a28 no: adelante, a 0x2A30: su rumbo y su velocidad
+C 0x2a2a 6?
+C 0x2a2c se corre un sitio
+C 0x2a30 A: solo los bits de 0x0F
+C 0x2a33 su rumbo y su velocidad
+C 0x2a36 su rumbo y su velocidad: solo los bits de 0xF0
+C 0x2a38 su rumbo y su velocidad, junto con D
+C 0x2a39 su rumbo y su velocidad, a D
+C 0x2a3a su rumbo y su velocidad: solo los bits de 0x30
+C 0x2a3c bit 3 de E?
+C 0x2a3e no: adelante, a 0x2A42
+C 0x2a42 bit 2 de E?
+C 0x2a44 no: adelante, a 0x2A48
+C 0x2a4b 0x10?
+C 0x2a4d no: adelante, a 0x2A52
+C 0x2a52 0x20?
+C 0x2a54 no: adelante, a 0x2A59
+C 0x2a59 guarda HL, que saldra en DE
+C 0x2a5b su rumbo y su velocidad, a A
+C 0x2a5c su rumbo y su velocidad: solo los bits de 0xCF
+C 0x2a5e su rumbo y su velocidad, junto con B
+C 0x2a5f guarda su rumbo y su velocidad
+C 0x2a62 su rumbo y su velocidad: solo los bits de 0x3E
+C 0x2a64 dos bytes por etapa
+C 0x2a65 lo que avanzan por rumbo, a tres velocidades
+C 0x2a68 HL + A, sin tocar otros registros: lo que avanzan por rumbo, a tres velocidades
+C 0x2a69 L, ya sumado
+C 0x2a6a el acarreo pasa a H
+C 0x2a6b sin contar L dos veces
+C 0x2a6c H, ya sumado: HL listo
+C 0x2a6d HL pasa a IX
+C 0x2a6e y ya esta en IX
+C 0x2a70 las vueltas de este tramo de su recorrido
+C 0x2a73 H a cero, para multiplicar solo L
+C 0x2a75 H a cero, para multiplicar solo L, a B
+C 0x2a76 bit 7 de las vueltas de este tramo de su recorrido?
+C 0x2a78 no: adelante, a 0x2A7D: la columna, decimales
+C 0x2a7d HL x 2, y quedan 2
+C 0x2a7e HL x 2, y quedan 1
+C 0x2a7f HL x 2, y ya esta
+C 0x2a80 HL pasa a DE, y al reves
+C 0x2a81 la columna, decimales
+C 0x2a84 la columna del rival
+C 0x2a87 la columna, byte alto
+C 0x2a8a HL + DE
+C 0x2a8b la columna, byte alto + B
+C 0x2a8c guarda la columna, decimales
+C 0x2a8f guarda la columna del rival
+C 0x2a92 guarda la columna, byte alto
+C 0x2a95 el mismo salto
+C 0x2a98 DE, con lo que habia en HL
+C 0x2a99 la linea, decimales
+C 0x2a9c la linea del rival
+C 0x2a9f la linea, byte alto
+C 0x2aa2 HL + DE
+C 0x2aa3 la linea, byte alto + 0, con el acarreo
+C 0x2aa5 segun el signo, adelante
+C 0x2aa8 guarda la linea, decimales
+C 0x2aab guarda la linea del rival
+C 0x2aae guarda la linea, byte alto
+C 0x2ab1 si se ve
+C 0x2ab4 10: para sumarlo
+C 0x2ab7 IY, 10 mas: a lo que sigue
+C 0x2ab9 A y banderas otra vez, como en 0x29C5
+C 0x2abb no: atras, a 0x29C5: ha llegado al final de su recorrido
+C 0x2abe fin de siguiente_rival
+C 0x2abf con acarreo si no se ve
+C 0x2ac2 sale de pinta_un_rival si esta_a_la_vista vuelve con C
+C 0x2ac3 la linea, decimales
+C 0x2ac6 la linea, decimales: a la izquierda, con el acarreo
+C 0x2ac8 A: a la izquierda, con el acarreo
+C 0x2aca la linea, decimales: a la izquierda, con el acarreo
+C 0x2acc A: a la izquierda, con el acarreo
+C 0x2ace la linea, decimales: a la izquierda, con el acarreo
+C 0x2ad0 A: a la izquierda, con el acarreo
+C 0x2ad3 guarda A en el otro juego: la columna, decimales
+C 0x2ad4 la columna, decimales
+C 0x2ad7 la columna, decimales: a la izquierda, con el acarreo
+C 0x2ad9 A: a la izquierda, con el acarreo
+C 0x2adb la columna, decimales: a la izquierda, con el acarreo
+C 0x2add A: a la izquierda, con el acarreo
+C 0x2adf la columna, decimales: a la izquierda, con el acarreo
+C 0x2ae1 A: a la izquierda, con el acarreo
+C 0x2ae4 su rumbo y su velocidad
+C 0x2ae7 su rumbo y su velocidad: solo los bits de 0x0F
+C 0x2ae9 cual de los dibujos
+C 0x2aec HL + A, sin tocar otros registros: cual de los dibujos
+C 0x2aed L, ya sumado
+C 0x2aee el acarreo pasa a H
+C 0x2aef sin contar L dos veces
+C 0x2af0 H, ya sumado: HL listo
+C 0x2af2 bit 0 de su rumbo y su velocidad?
+C 0x2af6 si: adelante, a 0x2AFD: B, que figura
+C 0x2af8 el paso del pedaleo
+C 0x2afb el paso del pedaleo + B
+C 0x2afd guarda DE mientras llama a apunta_una_figura
+C 0x2afe B, que figura
+C 0x2b01 DE otra vez: frena
+C 0x2b02 frena
+C 0x2b05 fin de pinta_un_rival
+C 0x2f64 la columna del rival
+C 0x2f67 la columna, byte alto
+C 0x2f6a la columna de la vista que se pinta
+C 0x2f6d guarda HL: hace falta para otra cosa
+C 0x2f6e guarda DE: hace falta para otra cosa
+C 0x2f6f 4: para sumarlo
+C 0x2f72 la columna de la vista que se pinta + 4
+C 0x2f73 HL pasa a DE: la columna de la vista que se pinta
+C 0x2f74 HL + 4
+C 0x2f75 quita el acarreo antes de restar
+C 0x2f76 4 - la columna de la vista que se pinta
+C 0x2f78 4, byte bajo, a A
+C 0x2f79 DE otra vez, como en 0x2F6E
+C 0x2f7a HL otra vez, como en 0x2F6D
+C 0x2f7b sale de esta_a_la_vista si hay acarreo
+C 0x2f7c 26: para sumarlo
+C 0x2f7f HL + 26
+C 0x2f80 quita el acarreo antes de restar
+C 0x2f81 26 - DE
+C 0x2f83 sale de esta_a_la_vista si hay acarreo
+C 0x2f84 A - 4
+C 0x2f86 guarda A en el otro juego: la linea de la vista que se pinta
+C 0x2f87 la linea de la vista que se pinta
+C 0x2f8a guarda HL: hace falta para otra cosa (la linea del rival)
+C 0x2f8b 7 menos, al sumarlo
+C 0x2f8e la linea de la vista que se pinta + 7 menos, al sumarlo
+C 0x2f8f la linea del rival
+C 0x2f92 la linea, byte alto
+C 0x2f95 guarda DE: hace falta para otra cosa
+C 0x2f96 HL pasa a DE: la linea de la vista que se pinta
+C 0x2f97 quita el acarreo antes de restar
+C 0x2f98 HL - la linea de la vista que se pinta
+C 0x2f9b DE otra vez, como en 0x2F95
+C 0x2f9c HL otra vez, como en 0x2F8A
+C 0x2f9d sale de esta_a_la_vista si hay acarreo
+C 0x2f9e A - 7
+C 0x2fa0 24: para sumarlo
+C 0x2fa3 HL + 24
+C 0x2fa4 quita el acarreo antes de restar
+C 0x2fa5 24 - DE
+C 0x2fa7 sale de esta_a_la_vista si hay acarreo
+C 0x2fa8 sale sin acarreo, y con Z si A es cero
+C 0x2fa9 sale con Z si A es cero, y sin acarreo de esta_a_la_vista
+C 0x2fab A + 0x0C
+C 0x2fad 0x38?
+C 0x2faf sale de choca_con_el_corredor si es menor
+C 0x2fb1 0x44?
+C 0x2fb3 sale de choca_con_el_corredor si es mayor o igual
+C 0x2fb5 A + 8
+C 0x2fb7 0x58?
+C 0x2fb9 sale de choca_con_el_corredor si es menor
+C 0x2fbb 0x60?
+C 0x2fbd sale de choca_con_el_corredor si es mayor o igual
+C 0x2fbe 7, para un sonido que nadie toca
+C 0x2fc0 guarda un sonido que nadie toca
+C 0x2fc3 un golpe, si hubiera sonido
+C 0x2fc5 guarda un sonido que nadie toca
+C 0x2fc8 lo que cuesta un choque
+C 0x2fcb la energia
+C 0x2fce la energia - lo que cuesta un choque
+C 0x2fd0 no: adelante, a 0x2FD5: la energia
+C 0x2fd2 que no llegue a cero
+C 0x2fd5 guarda la energia
+C 0x2fd8 dieciseis menos, sin bajar de dieciseis
+C 0x2fdb la cuenta del parpadeo del mapa
+C 0x2fde la cuenta del parpadeo del mapa + 1
+C 0x2fdf lee la cuenta del parpadeo del mapa
+C 0x2fe0 la cuenta del parpadeo del mapa: solo los bits de 4
+C 0x2fe4 si: adelante, a 0x2FE8: trece, de diez bytes
+C 0x2fe8 trece, de diez bytes
+C 0x2feb trece, de diez bytes, byte bajo, a A
+C 0x2fec entre 2: trece, de diez bytes
+C 0x2fee trece, de diez bytes, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x2fef entre 2: trece, de diez bytes
+C 0x2ff1 trece, de diez bytes, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x2ff2 entre 2: trece, de diez bytes
+C 0x2ff4 trece, de diez bytes, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x2ff5 trece, de diez bytes, byte bajo + 0xD0
+C 0x2ff7 trece, de diez bytes, byte bajo, a C
+C 0x2ffc H: entre 2
+C 0x2ffe A: a la derecha: el bit 0 sale al acarreo
+C 0x2fff H: entre 2
+C 0x3001 A: a la derecha: el bit 0 sale al acarreo
+C 0x3002 H: entre 2
+C 0x3004 A: a la derecha: el bit 0 sale al acarreo
+C 0x3005 H: entre 2
+C 0x3007 A: a la derecha: el bit 0 sale al acarreo
+C 0x3008 A - 8
+C 0x300d uno solo, y corta la lista detras
+C 0x3010 la columna del corredor en el mapa
+C 0x3013 la columna del corredor en el mapa, byte bajo, a A
+C 0x3014 entre 2: la columna del corredor en el mapa
+C 0x3016 la columna del corredor en el mapa, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x3017 entre 2: la columna del corredor en el mapa
+C 0x3019 la columna del corredor en el mapa, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x301a entre 2: la columna del corredor en el mapa
+C 0x301c la columna del corredor en el mapa, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x301d la columna del corredor en el mapa, byte bajo + 0xD4
+C 0x301f la columna del corredor en el mapa, byte bajo, a C
+C 0x3020 la linea del corredor en el mapa
+C 0x3023 la linea del corredor en el mapa, byte bajo, a A
+C 0x3024 entre 2: la linea del corredor en el mapa
+C 0x3026 la linea del corredor en el mapa, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x3027 entre 2: la linea del corredor en el mapa
+C 0x3029 la linea del corredor en el mapa, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x302a entre 2: la linea del corredor en el mapa
+C 0x302c la linea del corredor en el mapa, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x302d la linea del corredor en el mapa, byte alto: entre 2
+C 0x302f la linea del corredor en el mapa, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x3030 la linea del corredor en el mapa, byte bajo - 1
+C 0x3031 la linea del corredor en el mapa, byte bajo - 1
+C 0x3032 la linea del corredor en el mapa, byte bajo, a B
+C 0x3033 la linea del corredor en el mapa, byte bajo - 6
+C 0x3035 la linea del corredor en el mapa, byte bajo, a B
+C 0x303a uno solo, y corta la lista detras
+C 0x3041 uno solo, y corta la lista detras
+C 0x3044 fin de mapa_pequenio
+C 0x3049 de doble en doble, hasta por 4
+C 0x304a de doble en doble, hasta por 4
+C 0x304d A, en HL
+C 0x3050 HL al byte siguiente, para la proxima
+C 0x3052 A, en HL
+C 0x3055 HL al byte siguiente, para la proxima
+C 0x3057 de doble en doble, hasta por 4
+C 0x3058 de doble en doble, hasta por 4
+C 0x3059 A, en HL
+C 0x305c HL al byte siguiente, para la proxima
+C 0x305e A, en HL
+C 0x3064 para el VDP en el primero que toque
+C 0x30fc la cuenta de la meta
+C 0x30ff es cero? (la cuenta de la meta)
+C 0x3100 no: adelante, a 0x311C: la cuenta de la meta
+C 0x3102 si esta dentro del tunel
+C 0x3105 es cero? (si esta dentro del tunel)
+C 0x3106 sale de mira_la_meta si no es cero: si esta dentro del tunel
+C 0x3107 la linea del corredor en el mapa
+C 0x310a 1768: para restarlo
+C 0x310d quita el acarreo antes de restar
+C 0x310e la linea del corredor en el mapa - 1768: para restarlo
+C 0x3110 sale de mira_la_meta si hay acarreo
+C 0x3111 A a cero, para los relojes se paran
+C 0x3112 los relojes se paran
+C 0x3115 4, para un sonido que nadie toca
+C 0x3117 guarda un sonido que nadie toca
+C 0x311a diez vueltas mas antes de cerrar
+C 0x311c diez vueltas mas antes de cerrar - 1
+C 0x311d guarda la cuenta de la meta
+C 0x3120 sale de mira_la_meta si no es cero: la cuenta de la meta
+C 0x3121 5, para un sonido que nadie toca
+C 0x3123 guarda un sonido que nadie toca
+C 0x3126 guarda el tiempo y pasa al jugador siguiente
+C 0x688a la columna del corredor en el mapa
+C 0x688d la linea del corredor en el mapa
+C 0x6890 la linea del corredor en el mapa, a H
+C 0x6891 guarda la esquina de la vista
+C 0x6894 guarda HL, que saldra en DE
+C 0x6895 HL pasa a DE: la esquina de la vista
+C 0x6896 la linea del corredor en el mapa
+C 0x6899 entre 2: la linea del corredor en el mapa
+C 0x689b la linea del corredor en el mapa, byte bajo: a la derecha, con el acarreo
+C 0x689d entre 2: la linea del corredor en el mapa
+C 0x689f la linea del corredor en el mapa, byte bajo: a la derecha, con el acarreo
+C 0x68a1 la linea del corredor en el mapa, byte alto, a B
+C 0x68a2 la linea del corredor en el mapa, byte bajo, a C
+C 0x68a3 la linea del corredor en el mapa x 2, y quedan 3
+C 0x68a4 la linea del corredor en el mapa x 2, y quedan 2
+C 0x68a5 la linea del corredor en el mapa x 2, y quedan 1
+C 0x68a6 la linea del corredor en el mapa x 2, y ya esta
+C 0x68a7 quita el acarreo antes de restar
+C 0x68a8 la linea del corredor en el mapa - BC
+C 0x68ad la linea del corredor en el mapa + 450 filas de 15 bytes
+C 0x68ae guarda HL: hace falta para otra cosa (la columna del corredor en el mapa)
+C 0x68af la columna del corredor en el mapa
+C 0x68b2 entre 4: la columna del corredor en el mapa
+C 0x68b4 entre 4: la columna del corredor en el mapa
+C 0x68b6 cambia al otro juego de registros: la columna, byte alto
+C 0x68b7 la columna del corredor en el mapa, a B
+C 0x68b8 la columna, byte alto
+C 0x68bb los bits bajos, arriba: la columna, byte alto
+C 0x68bc los bits bajos, arriba: la columna, byte alto
+C 0x68bd la columna, byte alto: solo los bits de 0xC0
+C 0x68bf la columna, byte alto, junto con la columna del corredor en el mapa
+C 0x68c0 la columna, byte alto, a B
+C 0x68c1 la columna, byte alto, a C
+C 0x68c2 HL otra vez, como en 0x68AE
+C 0x68c3 DE, con lo que habia en HL
+C 0x68c4 guarda HL: se saca mas adelante, en otra parte
+C 0x68c5 vuelve a los de antes
+C 0x68c6 HL pasa a DE, y al reves
+C 0x68c9 A: solo los bits de 3
+C 0x68ce A: solo los bits de 3
+C 0x68d0 de doble en doble, hasta por 32
+C 0x68d1 de doble en doble, hasta por 32
+C 0x68d2 de doble en doble, hasta por 32
+C 0x68d3 de doble en doble, hasta por 32
+C 0x68d4 de doble en doble, hasta por 32
+C 0x68d9 la que solo se ve a medias
+C 0x68dc la rutina: sigue en pinta_la_carretera
+C 0x68e0 cambia al otro juego de registros
+C 0x68e1 guarda DE, que saldra en HL
+C 0x68e2 vuelve a los de antes: 5 vueltas
+C 0x68e3 HL, con lo que habia en DE
+C 0x68e5 A: solo los bits de 3
+C 0x68e7 5 vueltas
+C 0x68e9 si: adelante, a 0x68EC
+C 0x68eb 5 vueltas - 1
+C 0x68ed A: solo los bits de 3
+C 0x68f1 si: adelante, a 0x68F4
+C 0x68f4 guarda BC mientras llama a busca_la_casilla
+C 0x68f5 cambia al otro juego de registros
+C 0x68f6 5 vueltas, a C
+C 0x68f7 guarda HL mientras llama a busca_la_casilla
+C 0x68f8 vuelve a los de antes: HL, sus puntos, y IX, como se copia
+C 0x68f9 guarda DE, que saldra en HL
+C 0x68fa 5 vueltas, a B
+C 0x68fb guarda BC mientras llama a busca_la_casilla
+C 0x68fc HL, sus puntos, y IX, como se copia
+C 0x6906 cambia al otro juego de registros
+C 0x6908 vuelve a los de antes
+C 0x6909 BC otra vez, como en 0x68FB
+C 0x690a repite desde 0x68FB, B vueltas: HL, sus puntos, y IX, como se copia
+C 0x690c HL, con lo que habia en DE
+C 0x690d 1024: para sumarlo
+C 0x6910 HL + 1024
+C 0x6911 HL pasa a DE, y al reves
+C 0x6912 cambia al otro juego de registros
+C 0x6913 HL otra vez, como en 0x68F7
+C 0x6914 guarda BC: hace falta para otra cosa
+C 0x6915 15: para sumarlo
+C 0x6918 HL + 15
+C 0x6919 BC otra vez, como en 0x6914
+C 0x691a vuelve a los de antes
+C 0x691b BC otra vez, como en 0x68F4
+C 0x691c repite desde 0x68F4, B vueltas
+C 0x691e cambia al otro juego de registros
+C 0x6921 1024, byte alto, a A
+C 0x6922 vuelve a los de antes: la que solo se ve a medias
+C 0x6923 1024, byte alto: solo los bits de 3
+C 0x6925 1024, byte alto, a C
+C 0x6928 la que solo se ve a medias
+C 0x692b dieciseis por casilla, en la tabla de colores de la vista
+C 0x692e cambia al otro juego de registros: la rutina: sigue en fila_cortada_de_arriba
+C 0x6930 vuelve a los de antes: la rutina: sigue en fila_cortada_de_arriba
+C 0x6931 la rutina: sigue en fila_cortada_de_arriba
+C 0x6935 guarda DE mientras llama a busca_la_casilla
+C 0x6938 guarda A y banderas mientras llama a busca_la_casilla
+C 0x6939 guarda BC mientras llama a busca_la_casilla
+C 0x693a HL, sus puntos, y IX, como se copia
+C 0x6940 cambia al otro juego de registros
+C 0x6942 vuelve a los de antes
+C 0x6943 BC otra vez, como en 0x6939
+C 0x6944 A y banderas otra vez, como en 0x6938
+C 0x6946 no: atras, a 0x6938: HL, sus puntos, y IX, como se copia
+C 0x6949 DE otra vez, como en 0x6935
+C 0x694b de doble en doble, hasta por 32
+C 0x694c de doble en doble, hasta por 32
+C 0x694d de doble en doble, hasta por 32
+C 0x694e de doble en doble, hasta por 32
+C 0x694f de doble en doble, hasta por 32
+C 0x6951 H a cero, para multiplicar solo L
+C 0x6953 HL x 2, y quedan 2
+C 0x6954 HL x 2, y quedan 1
+C 0x6955 HL x 2, y ya esta
+C 0x6956 HL + DE
+C 0x6957 HL pasa a DE, y al reves
+C 0x6958 cambia al otro juego de registros
+C 0x6959 guarda BC: hace falta para otra cosa
+C 0x695a 15: para sumarlo
+C 0x695d HL + 15
+C 0x695e BC otra vez, como en 0x6959
+C 0x695f vuelve a los de antes
+C 0x6960 fin de fila_cortada_de_arriba
+C 0x6961 guarda DE: hace falta para otra cosa
+C 0x6962 guarda A en el otro juego
+C 0x6967 A + 0, con el acarreo
+C 0x696a recupera el A guardado
+C 0x696e guarda A en el otro juego
+C 0x6970 copia un byte
+C 0x6972 copia un byte
+C 0x6974 copia un byte
+C 0x6976 copia un byte
+C 0x6979 HL pasa a DE, y al reves
+C 0x697a HL + BC
+C 0x697b HL pasa a DE, y al reves
+C 0x697c copia un byte
+C 0x697e copia un byte
+C 0x6980 copia un byte
+C 0x6982 copia un byte
+C 0x6985 HL pasa a DE, y al reves
+C 0x6986 HL + BC
+C 0x6987 HL pasa a DE, y al reves
+C 0x6988 copia un byte
+C 0x698a copia un byte
+C 0x698c copia un byte
+C 0x698e copia un byte
+C 0x6991 HL pasa a DE, y al reves
+C 0x6992 HL + BC
+C 0x6993 HL pasa a DE, y al reves
+C 0x6994 copia un byte
+C 0x6996 copia un byte
+C 0x6998 copia un byte
+C 0x699a copia un byte
+C 0x699d HL pasa a DE, y al reves
+C 0x699e HL + BC
+C 0x699f HL pasa a DE, y al reves
+C 0x69a0 copia un byte
+C 0x69a2 copia un byte
+C 0x69a4 copia un byte
+C 0x69a6 copia un byte
+C 0x69a9 HL pasa a DE, y al reves
+C 0x69aa HL + BC
+C 0x69ab HL pasa a DE, y al reves
+C 0x69ac copia un byte
+C 0x69ae copia un byte
+C 0x69b0 copia un byte
+C 0x69b2 copia un byte
+C 0x69b5 HL pasa a DE, y al reves
+C 0x69b6 HL + BC
+C 0x69b7 HL pasa a DE, y al reves
+C 0x69b8 copia un byte
+C 0x69ba copia un byte
+C 0x69bc copia un byte
+C 0x69be copia un byte
+C 0x69c1 HL pasa a DE, y al reves
+C 0x69c2 HL + BC
+C 0x69c3 HL pasa a DE, y al reves
+C 0x69c4 copia un byte
+C 0x69c6 copia un byte
+C 0x69c8 copia un byte
+C 0x69ca copia un byte
+C 0x69cd HL pasa a DE, y al reves
+C 0x69ce HL + BC
+C 0x69cf HL pasa a DE, y al reves
+C 0x69d0 recupera el A guardado
+C 0x69d2 no: atras, a 0x696E
+C 0x69d4 DE otra vez, como en 0x6961
+C 0x69d5 DE al byte siguiente, para la proxima
+C 0x69d6 DE al byte siguiente, para la proxima
+C 0x69d7 DE al byte siguiente, para la proxima
+C 0x69d8 DE al byte siguiente, para la proxima
+C 0x69db guarda BC: hace falta para otra cosa
+C 0x69dc 17 menos, al sumarlo
+C 0x69df HL + 17 menos, al sumarlo
+C 0x69e0 BC otra vez, como en 0x69DB
+C 0x69e1 DE al byte siguiente, para la proxima
+C 0x69e2 DE al byte siguiente, para la proxima
+C 0x69e3 DE al byte siguiente, para la proxima
+C 0x69e4 guarda DE: hace falta para otra cosa
+C 0x69e5 guarda A en el otro juego
+C 0x69e6 17 menos, al sumarlo, byte bajo, a A
+C 0x69e7 mira si A es cero
+C 0x69eb A - 0, con el acarreo
+C 0x69ee recupera el A guardado
+C 0x69f2 guarda A en el otro juego
+C 0x69fd HL pasa a DE, y al reves
+C 0x69fe HL + BC
+C 0x69ff HL pasa a DE, y al reves
+C 0x6a09 HL pasa a DE, y al reves
+C 0x6a0a HL + BC
+C 0x6a0b HL pasa a DE, y al reves
+C 0x6a15 HL pasa a DE, y al reves
+C 0x6a16 HL + BC
+C 0x6a17 HL pasa a DE, y al reves
+C 0x6a21 HL pasa a DE, y al reves
+C 0x6a22 HL + BC
+C 0x6a23 HL pasa a DE, y al reves
+C 0x6a2d HL pasa a DE, y al reves
+C 0x6a2e HL + BC
+C 0x6a2f HL pasa a DE, y al reves
+C 0x6a39 HL pasa a DE, y al reves
+C 0x6a3a HL + BC
+C 0x6a3b HL pasa a DE, y al reves
+C 0x6a45 HL pasa a DE, y al reves
+C 0x6a46 HL + BC
+C 0x6a47 HL pasa a DE, y al reves
+C 0x6a51 HL pasa a DE, y al reves
+C 0x6a52 HL + BC
+C 0x6a53 HL pasa a DE, y al reves
+C 0x6a54 recupera el A guardado
+C 0x6a56 no: atras, a 0x69F2
+C 0x6a59 DE otra vez, como en 0x69E4
+C 0x6a5a DE al byte siguiente, para la proxima
+C 0x6a5d guarda BC: hace falta para otra cosa
+C 0x6a5e cambia al otro juego de registros
+C 0x6a5f guarda HL: hace falta para otra cosa (si esta dentro del tunel)
+C 0x6a61 vuelve a los de antes: si esta dentro del tunel
+C 0x6a62 HL otra vez: si esta dentro del tunel
+C 0x6a63 guarda A y banderas: hace falta para otra cosa (si esta dentro del tunel)
+C 0x6a64 si esta dentro del tunel
+C 0x6a67 es cero? (si esta dentro del tunel)
+C 0x6a6a si: adelante, a 0x6A6E
+C 0x6a6e A y banderas otra vez, como en 0x6A63
+C 0x6a70 si: adelante, a 0x6A7D: la rutina: 32 por 32 puntos
+C 0x6a72 0x0E?
+C 0x6a74 no: adelante, a 0x6A7D: la rutina: 32 por 32 puntos
+C 0x6a77 HL + A, sin tocar otros registros
+C 0x6a78 L, ya sumado
+C 0x6a79 el acarreo pasa a H
+C 0x6a7a sin contar L dos veces
+C 0x6a7b H, ya sumado: HL listo
+C 0x6a7e A: solo los bits de 0x7F
+C 0x6a80 bit 7 de B?
+C 0x6a82 la rutina: 32 por 32 puntos
+C 0x6a86 si: adelante, a 0x6A8D
+C 0x6a89 la rutina: de abajo arriba
+C 0x6a90 A: entre 2
+C 0x6a92 C: a la derecha, con el acarreo
+C 0x6a96 de doble en doble, hasta por 2
+C 0x6a98 H a cero, para multiplicar solo L
+C 0x6a9a HL x 2, y quedan 2
+C 0x6a9b HL x 2, y quedan 1
+C 0x6a9c HL x 2, y ya esta
+C 0x6a9d HL + BC
+C 0x6aa1 HL + setenta y dos
+C 0x6aa2 BC otra vez, como en 0x6A5D
+C 0x6aa3 fin de busca_la_casilla
+C 0x6aa4 cambia al otro juego de registros: dos bytes que nadie usa
+C 0x6aa5 saca HL, que se guardo antes de llegar aqui
+C 0x6aa6 vuelve a los de antes: dos bytes que nadie usa
+C 0x6aa7 dos bytes que nadie usa
+C 0x6aad guarda BC: hace falta para otra cosa
+C 0x6aae cambia al otro juego de registros
+C 0x6ab0 guarda HL: hace falta para otra cosa
+C 0x6ab1 vuelve a los de antes
+C 0x6ab2 guarda DE, que saldra en HL
+C 0x6ab4 guarda BC: hace falta para otra cosa
+C 0x6ab5 cambia al otro juego de registros
+C 0x6ab8 guarda HL: hace falta para otra cosa (si esta dentro del tunel)
+C 0x6ab9 vuelve a los de antes: si esta dentro del tunel
+C 0x6aba HL otra vez: si esta dentro del tunel
+C 0x6abb guarda A y banderas: hace falta para otra cosa (si esta dentro del tunel)
+C 0x6abc si esta dentro del tunel
+C 0x6abf es cero? (si esta dentro del tunel)
+C 0x6ac2 si: adelante, a 0x6AC6
+C 0x6ac6 A y banderas otra vez, como en 0x6ABB
+C 0x6ac7 si: adelante, a 0x6AD4
+C 0x6ac9 0x0E?
+C 0x6acb no: adelante, a 0x6AD4
+C 0x6ace HL + A, sin tocar otros registros
+C 0x6acf L, ya sumado
+C 0x6ad0 el acarreo pasa a H
+C 0x6ad1 sin contar L dos veces
+C 0x6ad2 H, ya sumado: HL listo
+C 0x6ad5 guarda A en el otro juego
+C 0x6ad7 A: solo los bits de 0x7F
+C 0x6adc A: entre 2
+C 0x6ade C: a la derecha, con el acarreo
+C 0x6ae2 de doble en doble, hasta por 2
+C 0x6ae4 H a cero, para multiplicar solo L
+C 0x6ae6 HL x 2, y quedan 2
+C 0x6ae7 HL x 2, y quedan 1
+C 0x6ae8 HL x 2, y ya esta
+C 0x6ae9 HL + BC
+C 0x6aea recupera el A guardado
+C 0x6aeb bit 7 de A?
+C 0x6aed no: adelante, a 0x6B2F
+C 0x6aef 16537: para sumarlo
+C 0x6af2 HL + 16537
+C 0x6af3 DE al byte siguiente, para la proxima
+C 0x6af4 DE al byte siguiente, para la proxima
+C 0x6af5 DE al byte siguiente, para la proxima
+C 0x6af6 guarda DE: hace falta para otra cosa
+C 0x6b04 HL pasa a DE, y al reves
+C 0x6b05 dos bytes que nadie usa + BC
+C 0x6b06 HL pasa a DE, y al reves
+C 0x6b10 HL pasa a DE, y al reves
+C 0x6b11 dos bytes que nadie usa + BC
+C 0x6b12 HL pasa a DE, y al reves
+C 0x6b1c HL pasa a DE, y al reves
+C 0x6b1d dos bytes que nadie usa + BC
+C 0x6b1e HL pasa a DE, y al reves
+C 0x6b28 HL pasa a DE, y al reves
+C 0x6b29 dos bytes que nadie usa + BC
+C 0x6b2a HL pasa a DE, y al reves
+C 0x6b2b DE otra vez, como en 0x6AF6
+C 0x6b2c DE al byte siguiente, para la proxima
+C 0x6b2d adelante, a 0x6B6D
+C 0x6b2f 16522: para sumarlo
+C 0x6b32 HL + 16522
+C 0x6b33 guarda DE: hace falta para otra cosa
+C 0x6b38 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b3a copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b3c copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b3e copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b41 HL pasa a DE, y al reves
+C 0x6b42 dos bytes que nadie usa + BC
+C 0x6b43 HL pasa a DE, y al reves
+C 0x6b44 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b46 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b48 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b4a copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b4d HL pasa a DE, y al reves
+C 0x6b4e dos bytes que nadie usa + BC
+C 0x6b4f HL pasa a DE, y al reves
+C 0x6b50 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b52 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b54 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b56 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b59 HL pasa a DE, y al reves
+C 0x6b5a dos bytes que nadie usa + BC
+C 0x6b5b HL pasa a DE, y al reves
+C 0x6b5c copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b5e copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b60 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b62 copia un byte de 16522 a dos bytes que nadie usa
+C 0x6b65 HL pasa a DE, y al reves
+C 0x6b66 dos bytes que nadie usa + BC
+C 0x6b67 HL pasa a DE, y al reves
+C 0x6b68 DE otra vez, como en 0x6B33
+C 0x6b69 DE al byte siguiente, para la proxima
+C 0x6b6a DE al byte siguiente, para la proxima
+C 0x6b6b DE al byte siguiente, para la proxima
+C 0x6b6c DE al byte siguiente, para la proxima
+C 0x6b6d cambia al otro juego de registros
+C 0x6b6f vuelve a los de antes
+C 0x6b70 BC otra vez, como en 0x6AB4
+C 0x6b72 no: atras, a 0x6AB4
+C 0x6b75 HL, con lo que habia en DE
+C 0x6b76 128: para sumarlo
+C 0x6b79 HL + 128
+C 0x6b7a HL pasa a DE, y al reves
+C 0x6b7b cambia al otro juego de registros
+C 0x6b7c HL otra vez, como en 0x6AB0
+C 0x6b7d guarda BC: hace falta para otra cosa
+C 0x6b7e 15: para sumarlo
+C 0x6b81 HL + 15
+C 0x6b82 BC otra vez, como en 0x6B7D
+C 0x6b83 vuelve a los de antes
+C 0x6b84 BC otra vez, como en 0x6AAD
+C 0x6b86 no: atras, a 0x6AAD
+C 0x6b89 fin de pon_los_colores
+C 0x6b9b 1, para si la vista esta hecha
+C 0x6b9d guarda si la vista esta hecha
+C 0x6ba0 vuelven las interrupciones, y con ellas los relojes
+C 0x6ba1 si la vista esta hecha
+C 0x6ba4 es cero? (si la vista esta hecha)
+C 0x6ba5 no: atras, a 0x6BA1: si la vista esta hecha
+C 0x6ba7 fin de espera_a_la_pantalla
+C 0x6ba9 nueve casillas de alrededor, si eran blancas
+C 0x6bac la esquina de la vista
+C 0x6baf la esquina de la vista, byte bajo, a A
+C 0x6bb0 la esquina de la vista, byte bajo: solo los bits de 3
+C 0x6bb2 la esquina de la vista, byte bajo, a B
+C 0x6bb3 la esquina de la vista, byte alto, a A
+C 0x6bb4 la esquina de la vista, byte alto: solo los bits de 3
+C 0x6bb6 la esquina de la vista, byte alto + la esquina de la vista, byte alto
+C 0x6bb7 y otra vez por dos
+C 0x6bb8 y otra vez por dos
+C 0x6bb9 y otra vez por dos
+C 0x6bba y otra vez por dos
+C 0x6bbb y se le suma B, para llegar al sitio
+C 0x6bbc cambia al otro juego de registros: dos bytes que nadie usa
+C 0x6bbd dos bytes que nadie usa
+C 0x6bc0 y se le suma L, para llegar al sitio
+C 0x6bc1 sigue la cuenta del sitio en la tabla
+C 0x6bc3 A + 0, con el acarreo
+C 0x6bc9 vuelve a los de antes
+C 0x6bd0 HL al byte siguiente, para la proxima
+C 0x6bd1 HL al byte siguiente, para la proxima
+C 0x6bd2 cambia al otro juego de registros
+C 0x6bd3 HL al byte siguiente, para la proxima
+C 0x6bd4 HL al byte siguiente, para la proxima
+C 0x6bd5 vuelve a los de antes
+C 0x6bd6 guarda HL mientras llama a una_columna_de_casillas
+C 0x6bd7 cambia al otro juego de registros
+C 0x6bd8 guarda HL mientras llama a una_columna_de_casillas
+C 0x6bdc vuelve a los de antes: ocho lineas de puntos y luego el color
+C 0x6be2 ocho lineas de puntos y luego el color
+C 0x6be5 cambia al otro juego de registros
+C 0x6be6 HL otra vez, como en 0x6BD8
+C 0x6be7 256: para sumarlo
+C 0x6bea HL + 256
+C 0x6beb 10368: para sumarlo
+C 0x6bee vuelve a los de antes
+C 0x6bf1 HL otra vez, como en 0x6BD6
+C 0x6bf2 2048: para sumarlo
+C 0x6bf5 HL + 2048
+C 0x6bf9 guarda HL mientras llama a una_columna_de_casillas
+C 0x6bfa cambia al otro juego de registros: ocho lineas de puntos y luego el color
+C 0x6bfb guarda HL mientras llama a una_columna_de_casillas
+C 0x6bfc vuelve a los de antes: ocho lineas de puntos y luego el color
+C 0x6bfd ocho lineas de puntos y luego el color
+C 0x6c00 cambia al otro juego de registros
+C 0x6c01 HL otra vez, como en 0x6BFB
+C 0x6c02 256: para sumarlo
+C 0x6c05 HL + 256
+C 0x6c06 12416: para sumarlo
+C 0x6c09 vuelve a los de antes
+C 0x6c0c HL otra vez: las cuatro de abajo
+C 0x6c0d 2048: para sumarlo
+C 0x6c10 HL + 2048
+C 0x6c14 las cuatro de abajo
+C 0x6c17 fin de vista_a_la_vram
+C 0x6c18 guarda BC: se saca mas adelante, en otra parte
+C 0x6c19 guarda DE: se saca mas adelante, en otra parte
+C 0x6c1a guarda HL: se saca mas adelante, en otra parte
+C 0x6c1b HL pasa a DE, y al reves
+C 0x6c1c HL, la direccion de la VRAM
+C 0x6c1f HL pasa a DE: HL, la direccion de la VRAM
+C 0x6c20 32: para sumarlo
+C 0x6c25 guarda A en el otro juego: a la VRAM
+C 0x6c26 lee el byte que toca: a la VRAM
+C 0x6c27 a la VRAM
+C 0x6c29 HL + 32
+C 0x6c2a lee el byte que toca: a la VRAM
+C 0x6c2b a la VRAM
+C 0x6c2d 32 + 32
+C 0x6c2e lee el byte que toca: a la VRAM
+C 0x6c2f a la VRAM
+C 0x6c31 32 + 32
+C 0x6c32 lee el byte que toca: a la VRAM
+C 0x6c33 a la VRAM
+C 0x6c35 32 + 32
+C 0x6c36 lee el byte que toca: a la VRAM
+C 0x6c37 a la VRAM
+C 0x6c39 32 + 32
+C 0x6c3a lee el byte que toca: a la VRAM
+C 0x6c3b a la VRAM
+C 0x6c3d 32 + 32
+C 0x6c3e lee el byte que toca: a la VRAM
+C 0x6c3f a la VRAM
+C 0x6c41 32 + 32
+C 0x6c42 lee el byte que toca: a la VRAM
+C 0x6c43 a la VRAM
+C 0x6c45 32 + 32
+C 0x6c46 recupera el A guardado
+C 0x6c48 no: atras, a 0x6C25: a la VRAM
+C 0x6c4b cambia al otro juego de registros
+C 0x6c4c guarda DE: se saca mas adelante, en otra parte
+C 0x6c4d guarda HL: se saca mas adelante, en otra parte
+C 0x6c50 compara con lo que hay en la VRAM
+C 0x6c53 HL pasa a DE, y al reves
+C 0x6c54 HL, la direccion de la VRAM
+C 0x6c57 HL pasa a DE: HL, la direccion de la VRAM
+C 0x6c58 guarda A en el otro juego
+C 0x6c5b 32: para sumarlo
+C 0x6c5e recupera el A guardado
+C 0x6c60 HL + 32
+C 0x6c61 lee el byte que toca: a la VRAM
+C 0x6c62 a la VRAM
+C 0x6c67 a la VRAM
+C 0x6c6c a la VRAM
+C 0x6c71 a la VRAM
+C 0x6c76 a la VRAM
+C 0x6c7b a la VRAM
+C 0x6c80 a la VRAM
+C 0x6c85 a la VRAM
+C 0x6c8a guarda A en el otro juego
+C 0x6c8c no: atras, a 0x6C5E: a la VRAM
+C 0x6c8f saca DE, que se guardo antes de llegar aqui
+C 0x6c90 saca HL, que se guardo antes de llegar aqui
+C 0x6c91 64: para sumarlo
+C 0x6c94 HL + 64
+C 0x6c95 HL pasa a DE, y al reves
+C 0x6c96 HL al byte siguiente, para la proxima
+C 0x6c97 cambia al otro juego de registros
+C 0x6c98 saca DE, que se guardo antes de llegar aqui
+C 0x6c99 saca HL, que se guardo antes de llegar aqui
+C 0x6c9a 64: para sumarlo
+C 0x6c9d HL + 64
+C 0x6c9e HL pasa a DE, y al reves
+C 0x6c9f HL al byte siguiente, para la proxima
+C 0x6ca0 saca BC, que se guardo antes de llegar aqui
+C 0x6ca2 no: ocho lineas de puntos y luego el color
+C 0x6ca5 fin de casilla_de_la_derecha
+C 0x6ca8 guarda A en el otro juego: al VDP
+C 0x6ca9 guarda HL: hace falta para otra cosa (al VDP)
+C 0x6caa la direccion de la VRAM, byte bajo
+C 0x6cab al VDP
+C 0x6cad la direccion de la VRAM, byte alto
+C 0x6cae al VDP
+C 0x6cb0 el color que toca en esta casilla
+C 0x6cb1 aqui tendria que ir 0x19, la pagina de la tabla de colores: con 0 compara con la memoria vacia del principio
+C 0x6cb3 HL pasa a HL
+C 0x6cb4 y ya esta en HL
+C 0x6cb5 el color que tiene ahora en la VRAM
+C 0x6cb7 sale distinto casi siempre, y se vuelve a escribir todo
+C 0x6cb8 no: adelante, a 0x6CCC
+C 0x6cbb HL pasa a DE, y al reves
+C 0x6cbe HL + BC
+C 0x6cbf HL pasa a DE, y al reves
+C 0x6cc0 HL otra vez, como en 0x6CA9
+C 0x6cc3 HL + BC
+C 0x6cc4 recupera el A guardado
+C 0x6cc6 no: atras, a 0x6CA8: al VDP
+C 0x6cc9 64 bytes mas alla en la VRAM
+C 0x6ccc saca HL, que se guardo antes de llegar aqui
+C 0x6ccd ocho lineas iguales
+C 0x6cd0 guarda BC mientras llama a apunta_para_escribir
+C 0x6cd1 guarda DE, que saldra en HL
+C 0x6cd2 guarda HL, que saldra en DE
+C 0x6cd3 HL pasa a DE, y al reves
+C 0x6cd4 HL, la direccion de la VRAM
+C 0x6cd7 HL pasa a DE: HL, la direccion de la VRAM
+C 0x6cd8 32: para sumarlo
+C 0x6cdd guarda A en el otro juego: a la VRAM
+C 0x6cde lee el byte que toca: a la VRAM
+C 0x6cdf a la VRAM
+C 0x6ce1 HL + 32
+C 0x6ce2 lee el byte que toca: a la VRAM
+C 0x6ce3 a la VRAM
+C 0x6ce5 32 + 32
+C 0x6ce6 lee el byte que toca: a la VRAM
+C 0x6ce7 a la VRAM
+C 0x6ce9 32 + 32
+C 0x6cea lee el byte que toca: a la VRAM
+C 0x6ceb a la VRAM
+C 0x6ced 32 + 32
+C 0x6cee lee el byte que toca: a la VRAM
+C 0x6cef a la VRAM
+C 0x6cf1 32 + 32
+C 0x6cf2 lee el byte que toca: a la VRAM
+C 0x6cf3 a la VRAM
+C 0x6cf5 32 + 32
+C 0x6cf6 lee el byte que toca: a la VRAM
+C 0x6cf7 a la VRAM
+C 0x6cf9 32 + 32
+C 0x6cfa lee el byte que toca: a la VRAM
+C 0x6cfb a la VRAM
+C 0x6cfd 32 + 32
+C 0x6cfe recupera el A guardado
+C 0x6d00 no: atras, a 0x6CDD: a la VRAM
+C 0x6d03 cambia al otro juego de registros
+C 0x6d04 guarda DE, que saldra en HL
+C 0x6d05 guarda HL, que saldra en DE
+C 0x6d08 lo mismo para las cuatro de abajo
+C 0x6d0b HL pasa a DE, y al reves
+C 0x6d0c HL, la direccion de la VRAM
+C 0x6d0f HL pasa a DE: HL, la direccion de la VRAM
+C 0x6d10 guarda A en el otro juego
+C 0x6d13 32: para sumarlo
+C 0x6d16 recupera el A guardado
+C 0x6d18 HL + 32
+C 0x6d19 lee el byte que toca: a la VRAM
+C 0x6d1a a la VRAM
+C 0x6d1f a la VRAM
+C 0x6d24 a la VRAM
+C 0x6d29 a la VRAM
+C 0x6d2e a la VRAM
+C 0x6d33 a la VRAM
+C 0x6d38 a la VRAM
+C 0x6d3d a la VRAM
+C 0x6d42 guarda A en el otro juego
+C 0x6d44 no: atras, a 0x6D16: a la VRAM
+C 0x6d47 DE, con lo que habia en HL
+C 0x6d48 HL, con lo que habia en DE
+C 0x6d49 64: para sumarlo
+C 0x6d4c HL + 64
+C 0x6d4d HL pasa a DE, y al reves
+C 0x6d4e HL al byte siguiente, para la proxima
+C 0x6d4f vuelve a los de antes
+C 0x6d50 DE, con lo que habia en HL
+C 0x6d51 HL, con lo que habia en DE
+C 0x6d52 64: para sumarlo
+C 0x6d55 HL + 64
+C 0x6d56 HL pasa a DE, y al reves
+C 0x6d57 HL al byte siguiente, para la proxima
+C 0x6d58 BC otra vez, como en 0x6CD0
+C 0x6d5a no: las cuatro de abajo
+C 0x6d5d fin de media_columna_de_casillas
+C 0x6d60 guarda A en el otro juego: al VDP
+C 0x6d61 guarda HL: hace falta para otra cosa (al VDP)
+C 0x6d62 la direccion de la VRAM, byte bajo
+C 0x6d63 al VDP
+C 0x6d65 la direccion de la VRAM, byte alto
+C 0x6d66 al VDP
+C 0x6d68 el color que toca en esta casilla
+C 0x6d69 aqui tendria que ir 0x19, la pagina de la tabla de colores: con 0 compara con la memoria vacia del principio
+C 0x6d6b HL pasa a HL
+C 0x6d6c y ya esta en HL
+C 0x6d6d el color que tiene ahora en la VRAM
+C 0x6d6f sale distinto casi siempre, y se vuelve a escribir todo
+C 0x6d70 no: adelante, a 0x6D84
+C 0x6d73 HL pasa a DE, y al reves
+C 0x6d76 HL + BC
+C 0x6d77 HL pasa a DE, y al reves
+C 0x6d78 HL otra vez, como en 0x6D61
+C 0x6d7b HL + BC
+C 0x6d7c recupera el A guardado
+C 0x6d7e no: atras, a 0x6D60: al VDP
+C 0x6d81 atras, a 0x6D47
+C 0x6d84 saca HL, que se guardo antes de llegar aqui
+C 0x6d85 atras, a 0x6D0B: HL, la direccion de la VRAM
+L 0x1149 interrupcion_1
+L 0x1168 ensenia_si_toca_1
+L 0x1169 ensenia_si_toca_2
+L 0x11b8 ensenia_un_dibujo_1
+L 0x11bc ensenia_un_dibujo_2
+L 0x11d6 escribe_en_grande_1
+L 0x1219 mira_las_cinco_1
+L 0x121c mira_las_cinco_2
+L 0x122d mira_la_pausa_1
+L 0x1257 mira_el_joystick_1
+L 0x125c mira_el_joystick_2
+L 0x1261 mira_el_joystick_3
+L 0x1266 mira_el_joystick_4
+L 0x126b mira_el_joystick_5
+L 0x128b hay_alguna_tecla_1
+L 0x14ee recorta_por_la_izquierda_1
+L 0x14ff recorta_por_la_izquierda_2
+L 0x152e recorta_por_la_izquierda_3
+L 0x1531 recorta_por_la_izquierda_4
+L 0x154d pinta_una_figura_1
+L 0x155d pinta_una_figura_2
+L 0x156e pinta_una_figura_3
+L 0x157a pinta_una_figura_4
+L 0x158f pinta_una_figura_5
+L 0x1592 pinta_una_figura_6
+L 0x15d1 un_reloj_1
+L 0x160d un_reloj_2
+L 0x1615 un_reloj_3
+L 0x161c un_reloj_4
+L 0x165d deshace_la_pantalla_1
+L 0x165e deshace_la_pantalla_2
+L 0x1666 deshace_la_pantalla_3
+L 0x1672 deshace_la_pantalla_4
+L 0x1687 deshace_la_pantalla_5
+L 0x16a7 deshace_la_pantalla_6
+L 0x16a9 deshace_la_pantalla_7
+L 0x16ac deshace_la_pantalla_8
+L 0x171a una_letra_1
+L 0x1745 escribe_un_texto_1
+L 0x1764 escribe_un_texto_2
+L 0x178b colores_de_un_dibujo_1
+L 0x17c8 manda_los_registros_1
+L 0x17ec llena_los_colores_1
+L 0x17f1 llena_los_colores_2
+L 0x1803 llena_los_nombres_1
+L 0x1804 llena_los_nombres_2
+L 0x1822 llena_la_vram_1
+L 0x1847 copia_a_vram_1
+L 0x19f0 una_barra_1
+L 0x19ff una_barra_2
+L 0x1a53 trozo_de_la_barra_1
+L 0x1ae2 la_posicion_1
+L 0x1aeb la_posicion_2
+L 0x1b06 la_posicion_3
+L 0x1b4f mira_el_enlace_1
+L 0x1b71 enlace_recibe_1
+L 0x1ba7 enlace_manda_1
+L 0x1beb manda_un_byte_1
+L 0x1ccd mueve_al_corredor_1
+L 0x1cdf mueve_al_corredor_2
+L 0x1ce5 mueve_al_corredor_3
+L 0x1cf4 mueve_al_corredor_4
+L 0x1cfe mueve_al_corredor_5
+L 0x1d13 mueve_al_corredor_6
+L 0x1d1b mueve_al_corredor_7
+L 0x1d21 mueve_al_corredor_8
+L 0x1d41 mueve_al_corredor_9
+L 0x1d60 mueve_al_corredor_10
+L 0x1d7d mueve_al_corredor_11
+L 0x1d98 mueve_al_corredor_12
+L 0x1edf pinta_las_figuras_1
+L 0x1f72 corredor_de_amarillo_1
+L 0x1f77 corredor_de_amarillo_2
+L 0x1f7c corredor_de_amarillo_3
+L 0x1f81 corredor_de_amarillo_4
+L 0x1f86 corredor_de_amarillo_5
+L 0x1f8b corredor_de_amarillo_6
+L 0x1f90 corredor_de_amarillo_7
+L 0x1f95 corredor_de_amarillo_8
+L 0x1f9a corredor_de_amarillo_9
+L 0x1ffb mira_la_cuneta_1
+L 0x200d mira_la_cuneta_2
+L 0x20c1 frena_mucho_1
+L 0x20d2 frena_un_poco_1
+L 0x2123 mira_los_tuneles_1
+L 0x2151 mira_los_tuneles_2
+L 0x216b tunel_para_un_rival_1
+L 0x219e tunel_para_un_rival_2
+L 0x21d8 lo_que_tapa_a_los_ciclistas_1
+L 0x21ff lo_que_tapa_a_los_ciclistas_2
+L 0x26e1 acaba_la_etapa_1
+L 0x26f7 acaba_la_etapa_2
+L 0x2820 repite_o_sigue_1
+L 0x28e8 espera_o_tecla_1
+L 0x28f3 espera_o_tecla_2
+L 0x29c5 mueve_a_los_rivales_1
+L 0x29f8 mueve_a_los_rivales_2
+L 0x2a03 mueve_a_los_rivales_3
+L 0x2a0f mueve_a_los_rivales_4
+L 0x2a17 mueve_a_los_rivales_5
+L 0x2a26 mueve_a_los_rivales_6
+L 0x2a30 mueve_a_los_rivales_7
+L 0x2a42 mueve_a_los_rivales_8
+L 0x2a48 mueve_a_los_rivales_9
+L 0x2a52 mueve_a_los_rivales_10
+L 0x2a59 mueve_a_los_rivales_11
+L 0x2a7d mueve_a_los_rivales_12
+L 0x2ab1 mueve_a_los_rivales_13
+L 0x2afd pinta_un_rival_1
+L 0x2fd5 choca_con_el_corredor_1
+L 0x2fe8 mapa_pequenio_1
+L 0x311c mira_la_meta_1
+L 0x68ec pinta_la_carretera_1
+L 0x68f4 pinta_la_carretera_2
+L 0x68fb pinta_la_carretera_3
+L 0x6906 pinta_la_carretera_4
+L 0x6938 fila_cortada_de_arriba_1
+L 0x6940 fila_cortada_de_arriba_2
+L 0x696e copia_una_casilla_1
+L 0x69f2 copia_una_del_reves_1
+L 0x6a6e busca_la_casilla_1
+L 0x6a7d busca_la_casilla_2
+L 0x6a8d busca_la_casilla_3
+L 0x6aad pon_los_colores_1
+L 0x6ab4 pon_los_colores_2
+L 0x6ac6 pon_los_colores_3
+L 0x6ad4 pon_los_colores_4
+L 0x6b2f pon_los_colores_5
+L 0x6b6d pon_los_colores_6
+L 0x6ba1 espera_a_la_pantalla_1
+L 0x6c25 una_columna_de_casillas_1
+L 0x6c5e cambia_el_color_1
+L 0x6ca8 mira_si_cambia_el_color_1
+L 0x6ccc mira_si_cambia_el_color_2
+L 0x6cdd media_columna_de_casillas_1
+L 0x6d0b media_columna_de_casillas_2
+L 0x6d16 media_columna_de_casillas_3
+L 0x6d47 media_columna_de_casillas_4
+L 0x6d60 mira_si_cambia_el_color_abajo_1
+L 0x6d84 mira_si_cambia_el_color_abajo_2

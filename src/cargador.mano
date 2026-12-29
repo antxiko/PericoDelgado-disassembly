@@ -1,0 +1,9 @@
+# Perico Delgado Maillot Amarillo, cargador: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.py y work/gen.py)
+L 0xE048 carga_el_menu Busca la RAM, la pone en las paginas 0, 1 y 2, lee el menu en 0x1000 y salta
+L 0xE06C lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX; si falla, se para para siempre
+L 0xE135 ram_en_la_pagina_0 La que encontro ranuras.asm
+L 0xE13A ram_en_la_pagina_1 La que encontro ranuras.asm
+L 0xE13F ram_en_la_pagina_2 La que encontro ranuras.asm
+L 0xE154 cambia_de_ranura La secundaria y la primaria, solo los bits de esa pagina
+D 0xE126 0xE135 suelto_E126 Las otras tres entradas de lo que sigue, para las ranuras de antes
+D 0xE16C 0xE17B hueco_E16C A cero

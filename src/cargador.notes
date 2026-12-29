@@ -1,0 +1,103 @@
+# Generado por tools/anota.py a partir de src/cargador.mano. No se edita.
+L 0xE048 carga_el_menu Busca la RAM, la pone en las paginas 0, 1 y 2, lee el menu en 0x1000 y salta
+L 0xE06C lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX; si falla, se para para siempre
+L 0xE135 ram_en_la_pagina_0 La que encontro ranuras.asm
+L 0xE13A ram_en_la_pagina_1 La que encontro ranuras.asm
+L 0xE13F ram_en_la_pagina_2 La que encontro ranuras.asm
+L 0xE154 cambia_de_ranura La secundaria y la primaria, solo los bits de esa pagina
+D 0xE126 0xE135 suelto_E126 Las otras tres entradas de lo que sigue, para las ranuras de antes
+D 0xE16C 0xE17B hueco_E16C A cero
+C 0xe048 el que busca la RAM
+C 0xe04b la que encontro ranuras
+C 0xe04e la que encontro ranuras
+C 0xe051 la que encontro ranuras
+C 0xe054 la rutina: busca la RAM, la pone en las paginas 0, 1 y 2, lee el menu en 0x1000 y salta
+C 0xe060 acarreo: carga_el_menu dice que no
+C 0xe061 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xe06c la rutina: sigue en lee_un_bloque
+C 0xe06f guarda HL: se saca mas adelante, en otra parte
+C 0xe070 guarda A y banderas: hace falta para otra cosa (el motor del casete)
+C 0xe073 el motor del casete
+C 0xe077 elige el registro del PSG
+C 0xe079 A y banderas otra vez, como en 0xE070
+C 0xe07b guarda A en el otro juego
+C 0xe07d sin interrupciones: va a usar la pila o el VDP
+C 0xe082 adelante, a 0xE0F4
+C 0xe085 no: atras, a 0xE082
+C 0xe08a repite desde 0xE08A, B vueltas
+C 0xe08d queda algo en HL?
+C 0xe08e cero si los dos bytes de HL lo son
+C 0xe08f no: atras, a 0xE08A
+C 0xe091 adelante, a 0xE0F0
+C 0xe094 no: atras, a 0xE082
+C 0xe098 adelante, a 0xE0F0
+C 0xe09b no: atras, a 0xE082
+C 0xe0a0 no: atras, a 0xE082
+C 0xe0a3 no: atras, a 0xE096
+C 0xe0a7 adelante, a 0xE0F4
+C 0xe0aa no: atras, a 0xE082
+C 0xe0af no: atras, a 0xE0A5
+C 0xe0b1 adelante, a 0xE0F4
+C 0xe0b4 sale de lee_un_bloque si la llamada vuelve con NC
+C 0xe0b9 adelante, a 0xE0D3
+C 0xe0bb recupera el A guardado
+C 0xe0bc no: adelante, a 0xE0C3
+C 0xe0c1 adelante, a 0xE0CD
+C 0xe0c6 sale de lee_un_bloque si no es cero
+C 0xe0ca DE al byte siguiente, para la proxima
+C 0xe0cb adelante, a 0xE0CF
+C 0xe0cd IX al byte siguiente
+C 0xe0d0 guarda A en el otro juego
+C 0xe0d5 adelante, a 0xE0F0
+C 0xe0d8 sale de lee_un_bloque si la llamada vuelve con NC
+C 0xe0e0 no: atras, a 0xE0D5
+C 0xe0e6 DE es cero?
+C 0xe0e7 cero si los dos bytes de DE lo son
+C 0xe0e8 no: atras, a 0xE0BB
+C 0xe0ed sale de lee_un_bloque si es menor
+C 0xe0ee adelante, a 0xE0EE
+C 0xe0f0 adelante, a 0xE0F4
+C 0xe0f3 sale de lee_un_bloque si la llamada vuelve con NC
+C 0xe0f7 no: atras, a 0xE0F6
+C 0xe0f9 mira si A es cero
+C 0xe0fc sale de lee_un_bloque si es cero
+C 0xe0ff lee del PSG
+C 0xe105 si: atras, a 0xE0FA
+C 0xe10f al VDP
+C 0xe113 al VDP
+C 0xe115 acarreo: lee_un_bloque dice que no
+C 0xe116 sale con acarreo de lee_un_bloque
+C 0xe11b el motor del casete
+C 0xe11f al VDP
+C 0xe123 al VDP
+C 0xe125 fin de lee_un_bloque
+C 0xe138 adelante, a 0xE144
+C 0xe13d adelante, a 0xE14A
+C 0xe142 adelante, a 0xE150
+C 0xe148 la secundaria y la primaria, solo los bits de esa pagina
+C 0xe14e la secundaria y la primaria, solo los bits de esa pagina
+C 0xe154 sin interrupciones: va a usar la pila o el VDP
+C 0xe155 lee el byte que toca
+C 0xe162 lee el byte que toca
+C 0xe165 las ranuras de las cuatro paginas
+C 0xe169 las ranuras de las cuatro paginas
+C 0xe16b fin de cambia_de_ranura
+L 0xe082 lee_un_bloque_1
+L 0xe08a lee_un_bloque_2
+L 0xe096 lee_un_bloque_3
+L 0xe0a5 lee_un_bloque_4
+L 0xe0bb lee_un_bloque_5
+L 0xe0c3 lee_un_bloque_6
+L 0xe0cd lee_un_bloque_7
+L 0xe0cf lee_un_bloque_8
+L 0xe0d3 lee_un_bloque_9
+L 0xe0d5 lee_un_bloque_10
+L 0xe0ee lee_un_bloque_11
+L 0xe0f0 lee_un_bloque_12
+L 0xe0f4 lee_un_bloque_13
+L 0xe0f6 lee_un_bloque_14
+L 0xe0fa lee_un_bloque_15
+L 0xe117 lee_un_bloque_16
+L 0xe144 ram_en_la_pagina_2_1
+L 0xe14a ram_en_la_pagina_2_2
+L 0xe150 ram_en_la_pagina_2_3

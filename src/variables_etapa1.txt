@@ -1,0 +1,49 @@
+1000 el mando, 0 teclado y 1 joystick
+1001 la prueba elegida, 0 la etapa completa
+100e cuantos jugadores hay
+100f el jugador al que le toca
+1010 los tiempos que pasan de una etapa a otra
+114a un sonido que nadie toca
+114b un sonido que nadie toca
+157b la pila, mientras se copia con ella
+1621 si los relojes estan en marcha
+1622 el reloj parcial
+162c el reloj total
+16e6 la semilla del azar
+1a26 la energia
+1a27 la energia, byte alto
+1a2a si el letrero de la energia se ve
+1a2b la cuenta del parpadeo
+1a61 que valor ensenia la barra
+1a63 el sitio de la barra
+1a65 sus casillas y lo que vale la ultima
+1bbc la cifra de la posicion
+1d54 el rumbo del corredor
+1d55 la velocidad del corredor
+1d57 la cuenta del giro
+1d58 los mandos de la vuelta anterior
+1eae cuantas figuras hay apuntadas
+200e lo que ha tocado en la cuneta
+200f el rumbo al que rebota
+2010 si va por fuera de la carretera
+2099 si aun esta saliendo
+209a por donde va la lista de la salida
+2712 el nombre del que corre
+2750 los tiempos de los cinco
+3174 la cuenta del parpadeo del mapa
+31d2 la cuenta de la bolsa que brilla
+31ec el sitio del corredor en los colores
+320d donde va un ciclista de mas
+320f cuantas vueltas se pinta ese ciclista
+3210 la cuenta para ir a medio paso
+3211 si esta vuelta va mas despacio
+323a la cuenta de la meta
+71e5 la columna del corredor en el mapa, con decimales
+71e6 la columna del corredor en el mapa
+71e7 la columna, byte alto
+71e8 la linea del corredor en el mapa, con decimales
+71e9 la linea del corredor en el mapa
+71ea la linea, byte alto
+71eb la esquina de la vista
+7203 si la vista esta hecha
+fff0 el numero de etapa que se ha leido

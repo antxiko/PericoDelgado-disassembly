@@ -1,0 +1,160 @@
+# Perico Delgado Maillot Amarillo, menu: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.py y work/gen.py)
+L 0x1060 entra Aqui salta el cargador
+L 0x1063 pide_la_cinta Pide que pongas la cinta en marcha y se muda a 0xFF00 para leer encima de si mismo
+L 0x1085 lee_la_etapa Se ejecuta en 0xFF00: busca el numero de la etapa y lee sus dos bloques en 0x1060 y 0x5060
+L 0x10F9 linea_siguiente_en_la_vram Al acabar una casilla pasa a la de debajo
+L 0x1106 casilla_a_vram De la linea B y la columna C, en puntos, a HL
+L 0x111F ensenia_un_dibujo D filas de E casillas, de la memoria a la VRAM
+L 0x1193 mira_las_cinco B parejas de fila y bit
+L 0x11B4 mira_una_tecla Z si esta pulsada
+L 0x11EC espera_una_tecla Cualquiera
+L 0x11F2 espera_que_suelten Todas
+L 0x1207 hay_alguna_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x1404 pantalla_de_un_color Borra los puntos y pone el color A
+L 0x141B borra_media_pantalla Los dos tercios de abajo
+L 0x14A2 una_letra Sus ocho puntos y su color
+L 0x14D7 escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x1505 escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x1523 colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x154A prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x155B manda_los_registros Los ocho del VDP
+L 0x1576 borra_los_puntos Los 16 KB
+L 0x1580 llena_los_colores Todos con el valor de B
+L 0x1593 llena_los_nombres Por columnas de ocho casillas: asi un dibujo se manda seguido de arriba abajo
+L 0x15AC enciende_la_pantalla El registro 1
+L 0x15B7 llena_la_vram BC bytes con el valor de A
+L 0x15C7 un_byte_a_vram A, en HL
+L 0x15D1 copia_a_vram BC bytes de HL a DE
+L 0x15F4 apunta_para_escribir HL, la direccion de la VRAM
+L 0x160E color_del_msx El color del Spectrum que hay en A, traducido
+L 0x1780 pon_la_interrupcion En 0x0038, y calla las voces
+L 0x1792 interrupcion_del_menu Solo la musica
+L 0x17CD empieza_el_menu La pantalla de carga, la musica y los creditos
+L 0x17DF pinta_la_portada El rotulo y los creditos
+L 0x180A abre_el_menu Las cinco opciones
+L 0x1870 pon_las_opciones Copia los textos de lo elegido dentro del menu
+L 0x18BE comienza_la_etapa El perfil de la carrera, y a leer la cinta
+L 0x27EC pantalla_de_carga Los puntos, y los colores del Spectrum pasados a los del MSX
+L 0x28B0 apaga_la_pantalla El registro 1
+L 0x28BB enciende_al_acabar_el_cuadro El registro 1
+L 0x43CC muda_el_lector A 0x0562, donde se queda toda la partida
+L 0x4492 redefine_y_vuelve_al_teclado Las teclas nuevas valen para el teclado, asi que lo elige
+L 0x449B mira_el_1_al_5 Las opciones del menu, un bit por cada una
+L 0x44B9 redefine_las_teclas Seis: pausa, fuego, arriba, abajo, izquierda y derecha
+L 0x45BB nombre_de_una_tecla Escribe el de las que no son una letra
+L 0x46EE empieza_a_apuntar Quita las marcas del teclado
+L 0x46FF pide_una_tecla La apunta con su fila y su bit; si ya se ha usado, pide otra
+L 0x478B musica_y_tecla Pone la partitura la primera vez y espera una tecla
+L 0x47B7 toca_en_una_voz_libre Busca una ficha sin partitura; si no hay, la de la voz A
+L 0x47E3 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x4802 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x4810 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x482F lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x483E es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x4851 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x4869 deja_la_partitura Guarda por donde va y pone la duracion
+L 0x487B sigue_la_nota Un cuadro menos de esta nota
+L 0x4890 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x48D1 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x4934 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x4966 envolvente_del_ruido Mueve el periodo del ruido
+L 0x49B0 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x49C8 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x49E0 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x49FC orden_volumen El byte que sigue es el volumen
+L 0x4A05 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x4A1A orden_mezcla Tono, ruido o los dos
+L 0x4A25 orden_fin Calla la voz
+L 0x4A4A orden_tempo Saca el tempo de una division
+L 0x4A64 orden_ruido Fija el periodo del ruido
+L 0x4A78 orden_silencio Espera sin tocar
+L 0x4A7C orden_desde_el_principio La partitura otra vez desde el comienzo
+L 0x4A8B orden_ligadura Suma varias duraciones
+L 0x4AAE orden_dan_vueltas Marca que envolventes se repiten
+L 0x4AC2 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x4B0B orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x4B45 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x4B62 orden_frase Salta a una frase y guarda por donde iba
+L 0x4B7E orden_fin_de_frase Sigue donde estaba antes de la frase
+L 0x4B8F orden_transporte Sube o baja las notas de esta voz
+L 0x4B99 transporte_de_la_voz HL, donde se guarda
+L 0x4BA4 multiplica HL = A por DE
+L 0x4BB9 divide BC entre DE
+L 0x4BD3 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x4BE0 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0x525C calla_las_voces Las tres, a una partitura vacia, y espera cinco cuadros
+C 0x1077 el lector se muda antes de leer: la etapa cae encima de este programa
+C 0x1092 mal leido: vuelve a buscar el numero
+C 0x1097 el numero lo escribe el menu si se practica una etapa
+C 0x109B los primeros 16 KB, encima del menu
+C 0x10AA y lo que quede: cada etapa mide lo suyo
+C 0x1810 las vueltas sin tocar nada antes de volver a los creditos
+C 0x1820 el 0
+C 0x1825 el 3
+C 0x1835 el 1
+C 0x183E solo hay dos mandos
+C 0x1843 el 2
+C 0x184C de uno a cuatro jugadores
+C 0x1851 el 4
+C 0x185A etapa completa y cuatro practicas
+C 0x18F7 0 es la etapa completa, y entonces no hay nada que cambiar
+C 0x18FF las practicas van del 1 al 4, y la tabla empieza en 0
+C 0x1900 dos bytes por etapa
+C 0x190D dentro del lector, antes de mudarlo
+C 0x1911 dentro del lector: que numero tiene que buscar
+D 0x1000 0x1010 ajustes El mando, la prueba, las seis teclas (fila y bit), los jugadores y el que corre: las etapas no pisan nada de aqui
+D 0x1010 0x103D tiempos_de_los_jugadores Cinco de nueve bytes, lo unico que pasa de una etapa a otra
+D 0x103D 0x1060 resto_103D Un trozo de programa que nadie ejecuta
+D 0x10BC 0x10F9 textos_de_la_cinta Textos
+D 0x1145 0x1193 resto_1145 Trozo sin uso: escribe cifras grandes, y el principio de mirar el mando
+D 0x11BF 0x11EC resto_11BF Trozo sin uso: el joystick; el menu solo mira el teclado
+D 0x11F8 0x1207 resto_11F8 Trozo sin uso: una fila del teclado
+D 0x121C 0x126C cifras Del 0 al 9, ocho bytes cada una
+D 0x126C 0x1274 dos_puntos El signo
+D 0x1274 0x1344 letras De la A a la Z, ocho bytes cada una
+D 0x1344 0x1354 espacio En blanco
+D 0x1354 0x1404 cifras_grandes Del 0 al 9 y los dos puntos, de 8 por 16; aqui no se usan
+D 0x1426 0x14A2 resto_1426 Trozo sin uso: deshacer la pantalla del Spectrum, con sus colores en 0x5800
+D 0x156E 0x1576 valores_del_vdp Los ocho registros
+D 0x15E3 0x15F4 resto_15E3 Trozo sin uso: copiar a la VRAM
+D 0x1601 0x160E resto_1601 Trozo sin uso: apuntar a la VRAM
+D 0x1617 0x1700 resto_1617 Trozo sin uso, copiado de las etapas: la otra forma de deshacer la pantalla
+D 0x1700 0x1780 colores_del_msx El byte de color del MSX para cada uno de los 128 del Spectrum
+D 0x17C5 0x17C6 valor_del_registro_1 Pantalla encendida, con interrupcion y sprites de 16 por 16
+D 0x17C6 0x17CD resto_17C6 Trozo sin uso: el color del borde
+D 0x186E 0x1870 var_186E La cuenta para que vuelvan los creditos
+D 0x1917 0x191F largo_de_cada_etapa El de su segundo bloque
+D 0x191F 0x195F creditos Programa, graficos y musica
+D 0x195F 0x19F7 textos_del_menu Las cinco opciones; lo elegido se copia dentro
+D 0x19F7 0x1A17 los_dos_mandos TECLADO y JOYSTICK
+D 0x1A17 0x1A57 cuantos_jugadores Cuatro textos
+D 0x1A57 0x1B56 las_pruebas Cinco textos
+D 0x1B56 0x1BBD textos_del_perfil Textos
+D 0x1BBD 0x1C0A espacios_para_borrarlos Textos
+D 0x1C0A 0x211A rotulo Perico Delgado, 27 por 6 casillas
+D 0x211A 0x21BC colores_del_rotulo Del Spectrum
+D 0x21BC 0x273C perfil_de_la_carrera 22 por 8 casillas
+D 0x273C 0x27EC colores_del_perfil Del Spectrum
+D 0x28A0 0x28B0 color_del_msx_en_la_carga El de cada uno de los dieciseis
+D 0x28CC 0x40CC puntos_de_la_pantalla_de_carga 6.144 bytes
+D 0x40CC 0x43CC colores_de_la_pantalla_de_carga 768, del Spectrum
+D 0x43D8 0x4492 lector_mudado Lo que se copia a 0x0562: esta en lector.asm
+D 0x44AE 0x44B8 teclas_del_menu Fila y bit del 1, 2, 3, 4 y 0
+D 0x44B8 0x44B9 var_44B8 Un byte a cero
+D 0x45D0 0x4602 textos_de_redefinir PAUSA, FUEGO, ARRIBA, ABAJO, IZQUIERDA y DERECHA
+D 0x4602 0x4624 nombres_del_spectrum ESPACIO, S SHIFT, C SHIFT y ENTER; nadie los lee
+D 0x4624 0x46EE nombres_de_las_teclas Cuantas letras, color y nombre
+D 0x4740 0x4788 teclado Las 72 teclas, por filas; con el bit 7, ya elegida
+D 0x4788 0x478B variables_4788 donde se apunta la tecla; la tecla pulsada
+D 0x47B6 0x47B7 var_47B6 Si la musica ya suena
+D 0x4BF5 0x4CB5 periodos El periodo del PSG para cada nota, 96
+D 0x4CB5 0x4CD3 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x4CD3 0x4D81 estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG, las tres fichas de 46 bytes y las cuentas del ruido
+D 0x4D81 0x4DDB instrumentos Seis, de quince bytes
+D 0x4DDB 0x4DE7 ruidos Dos, de seis bytes
+D 0x4DE7 0x4E11 frases_de_la_musica Donde empieza cada una; de la 14 en adelante, la primera
+D 0x4E11 0x50F2 notas_de_las_frases Las frases
+D 0x50F2 0x511D musica_voz_1 La partitura, primera voz
+D 0x511D 0x5132 musica_voz_2 La partitura, segunda voz
+D 0x5132 0x525C musica_voz_3 La partitura, tercera voz, y lo que queda detras
+D 0x527A 0x52CC hueco_527A A cero, hasta el final del bloque

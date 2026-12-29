@@ -1,0 +1,219 @@
+# Perico Delgado Maillot Amarillo, etapa4: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.py y work/gen.py)
+L 0x1060 entra Aqui salta el que lee la cinta
+L 0x1063 pide_la_cinta Pide que pongas la cinta en marcha y se muda a 0xFF00 para leer encima de si mismo
+L 0x1085 lee_la_etapa Se ejecuta en 0xFF00: busca el numero de la etapa y lee sus dos bloques en 0x1060 y 0x5060
+L 0x10F9 pon_la_interrupcion En 0x0038
+L 0x110C interrupcion Los relojes, el pedaleo y la figura
+L 0x1146 valor_al_registro_7 El color del borde
+L 0x114F ensenia_si_toca Si la vista nueva esta lista, a la pantalla
+L 0x1170 casilla_a_vram De la linea B y la columna C, en puntos, a HL
+L 0x1189 sitio_en_la_vista De la linea B y la columna C a su byte en la copia de la memoria, de 28 bytes por linea
+L 0x11AA ensenia_un_dibujo D filas de E casillas, de la memoria a la VRAM
+L 0x11D0 escribe_en_grande Cifras de 8 por 16, hasta un 0xFF
+L 0x11FB mira_el_mando Un bit por direccion: derecha, izquierda, abajo, arriba, fuego y pausa
+L 0x1204 mira_el_teclado Las cinco teclas elegidas
+L 0x120C mira_las_cinco B parejas de fila y bit
+L 0x1220 mira_la_pausa La sexta tecla
+L 0x122D mira_una_tecla Z si esta pulsada
+L 0x1238 mira_el_joystick El registro 14 del PSG, con los bits en el mismo orden que las teclas
+L 0x126C espera_una_tecla Cualquiera
+L 0x1272 espera_que_suelten Todas
+L 0x1278 una_fila_del_teclado La fila A, entera
+L 0x1287 hay_alguna_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x148C pantalla_de_un_color Borra los puntos y pone el color A
+L 0x14A9 quita_los_sprites Para el VDP en el primero que toque
+L 0x14D5 pinta_uno_de_la_calle Ciclista, moto o coche, cada uno de su tamanio
+L 0x1500 es_una_moto 24 por 64 puntos
+L 0x151E es_el_coche 32 por 40 puntos
+L 0x1534 pinta_una_figura De C bytes por B lineas, recortada en los bordes
+L 0x1547 recorta_por_la_izquierda Si la columna es negativa
+L 0x1597 mueve_los_relojes El parcial y el total, si la carrera esta en marcha
+L 0x15B3 un_reloj Cincuenta cuadros, un segundo; las cifras son letras
+L 0x1650 deshace_la_pantalla Apaga casillas al azar y luego las que queden
+L 0x16BA apaga_una_casilla Negro sobre negro
+L 0x16D8 color_de_una_casilla El que tiene ahora en la VRAM
+L 0x16F1 al_azar Con el registro R
+L 0x1702 una_letra Sus ocho puntos y su color
+L 0x1737 escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x1765 escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x1783 colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x17AA prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x17BB manda_los_registros Los ocho del VDP
+L 0x17D6 borra_los_puntos Los 16 KB
+L 0x17E0 llena_los_colores Todos con el valor de B
+L 0x17F3 llena_los_nombres Por columnas de ocho casillas: asi un dibujo se manda seguido de arriba abajo
+L 0x180C enciende_la_pantalla El registro 1
+L 0x1817 llena_la_vram BC bytes con el valor de A
+L 0x1827 un_byte_a_vram A, en HL
+L 0x1831 un_byte_de_la_vram El de HL
+L 0x183B copia_a_vram BC bytes de HL a DE
+L 0x185E apunta_para_escribir HL, la direccion de la VRAM
+L 0x186B apunta_para_leer HL, la direccion de la VRAM
+L 0x1883 color_del_msx El color del Spectrum que hay en A, traducido
+L 0x199B la_pausa ESPACIO empieza la etapa otra vez; las demas teclas siguen
+L 0x19B6 pinta_una_barra Siete casillas
+L 0x19C4 una_barra De la ultima casilla a la primera
+L 0x19F3 trozo_de_la_barra Una casilla, de vacia a llena en cinco pasos
+L 0x1A3B cuenta_las_pulsaciones Del fuego; cada diez cuadros hace la media
+L 0x1AE0 prepara_la_etapa La pantalla y la interrupcion
+L 0x1AEB desde_el_primer_jugador Con los tiempos que traian
+L 0x1AFB le_toca_a_uno Su nombre, el marcador y la carretera
+L 0x1B14 vuelta_de_la_llegada Los mandos; con la sexta tecla, la pausa
+L 0x1B1D mueve_y_pinta Lo que se hace en cada vuelta
+L 0x1B4B principio_de_la_llegada Los rivales y el corredor, a su sitio
+L 0x1B80 mueve_al_corredor La velocidad sale de las pulsaciones menos el rozamiento
+L 0x1C1A apunta_una_figura B, que figura; E y D, donde
+L 0x1C2F pinta_las_figuras Las apuntadas en esta vuelta
+L 0x1C9F corredor_de_amarillo Casillas de alrededor, si eran blancas
+L 0x1CEA mira_la_acera Las cinco casillas de alrededor
+L 0x1D56 no_se_puede_por_ahi Quita los mandos de los lados que estan tapados
+L 0x1D62 se_ha_caido Al centro de la calle, ocho lineas mas atras y parado
+L 0x20B9 pinta_el_marcador Las montanias, los letreros, el perfil y los pedales
+L 0x211B acaba_la_etapa Guarda el tiempo y pasa al jugador siguiente
+L 0x2227 tabla_de_tiempos Los cinco: cuatro jugadores y COMPUTER
+L 0x2277 repite_o_sigue La S o la N
+L 0x2298 tiempo_de_un_jugador DE, donde esta el del jugador A
+L 0x22E9 parpadea_hasta_una_tecla El tiempo y los letreros
+L 0x2346 espera_o_tecla Medio segundo; con una tecla, sale tambien de la que llama
+L 0x2355 a_la_etapa_siguiente Guarda los tiempos donde la cinta no los pisa
+L 0x2363 dice_quien_corre PRIMER, SEGUNDO... y carga su tiempo total
+L 0x2417 mueve_a_los_rivales Ciclistas, motos y coche; cada uno sigue una lista escrita
+L 0x24D9 siguiente_rival Diez bytes mas alla
+L 0x24E4 pinta_un_rival Si se ve
+L 0x30EF esta_a_la_vista Con acarreo si no se ve
+L 0x3138 choca_con_el_corredor Frena
+L 0x316C mapa_pequenio Los puntos del primero de los rivales y del corredor
+L 0x31CD pon_un_sprite Uno solo, y corta la lista detras
+L 0x325E figuras_y_lo_que_tapa Los ciclistas primero y las farolas y ramas despues
+L 0x32B6 lo_que_tapa_la_calle Farolas y copas de arbol, segun la casilla del mapa
+L 0x32DD brazo_de_farola 32 por 24 puntos
+L 0x32F9 punta_de_farola 32 por 24 puntos
+L 0x3317 rama_izquierda 16 por 48 puntos
+L 0x3335 rama_derecha 16 por 48 puntos
+L 0x3353 casilla_a_la_vista Donde cae en la pantalla; con acarreo si no se ve
+L 0x33D8 mira_la_meta Al llegar arriba para los relojes
+L 0x341E la_posicion Cuantos rivales van por delante, mas uno
+L 0x8BA3 pinta_la_calle Las casillas que se ven, en la copia de la memoria
+L 0x8C47 fila_cortada_de_arriba La que solo se ve a medias
+L 0x8C7F copia_una_casilla 32 por 32 puntos
+L 0x8CF9 copia_una_del_reves De abajo arriba
+L 0x8D7B busca_la_casilla HL, sus puntos, y IX, como se copia
+L 0x8DA8 pon_los_colores Dieciseis por casilla, en la tabla de colores de la vista
+L 0x8E81 espera_a_la_pantalla Avisa de que la vista esta hecha y espera a que la interrupcion la ensenie
+L 0x8E8F vista_a_la_vram Tres tercios
+L 0x8F01 una_columna_de_casillas Ocho lineas de puntos y luego el color
+L 0x8F3C cambia_el_color Ocho lineas iguales
+L 0x8F78 casilla_de_la_derecha 64 bytes mas alla en la VRAM
+L 0x8F8F mira_si_cambia_el_color Compara con lo que hay en la VRAM; ver la nota
+C 0x1077 el lector se muda antes de leer: la etapa cae encima de este programa
+C 0x1092 mal leido: vuelve a buscar el numero
+C 0x1097 el numero lo escribe el menu si se practica una etapa
+C 0x109B los primeros 16 KB, encima del menu
+C 0x10AA y lo que quede: cada etapa mide lo suyo
+C 0x114F lo pone a 1 la vuelta de la carrera cuando acaba de pintar
+C 0x123E los dos bits altos a uno: el conector, de salida
+C 0x15B3 cuadros, no centesimas: cincuenta por segundo
+C 0x15BB cincuenta: ha pasado un segundo
+C 0x15C3 los segundos en total, que nadie llega a comparar
+C 0x1A45 solo el boton de fuego
+C 0x1A53 cada diez cuadros
+C 0x1A62 la media con el ritmo de antes
+C 0x1B31 el lector se muda antes de leer: la etapa cae encima de este programa
+C 0x1BCA el rozamiento
+C 0x1BD0 frenando con abajo
+C 0x1BD8 el ritmo cuenta doble
+C 0x1BDF 0x3F es el tope
+C 0x1C20 dos bytes por etapa
+C 0x1D56 un lado tapado es un mando que no vale
+C 0x1D5F dos vueltas y se le da por caido
+C 0x1D66 ocho lineas mas atras
+C 0x2127 cuantos juegan de verdad
+C 0x2143 cinco renglones: cuatro jugadores y COMPUTER
+C 0x214F el quinto es COMPUTER
+C 0x2151 y se lleva siempre el primer tiempo de la tabla, que es el del primer rival
+C 0x2155 a los que no juegan les toca uno cualquiera
+C 0x2157 uno de ocho
+C 0x215D por nueve bytes
+C 0x33E2 los rivales van de dos en dos lineas
+C 0x33E4 la linea 16 del mapa es la meta
+C 0x33EC como en las otras etapas, el reloj de ese momento
+C 0x33EF seria el tiempo de COMPUTER
+C 0x33F2 pero aqui falta el LDIR: no se copia nada, y COMPUTER se queda siempre en 11:11
+C 0x33FE la meta del corredor, en la linea 3
+C 0x3406 los relojes se paran
+C 0x340E diez vueltas mas antes de cerrar
+C 0x3422 desde aqui, la posicion; antes, el reloj del primero
+C 0x342A antes de esa linea la carretera se dobla y no se puede saber quien va delante
+C 0x8F9B el color que toca en esta casilla
+C 0x8F9C aqui tendria que ir 0x19, la pagina de la tabla de colores: con 0 compara con la memoria vacia del principio
+C 0x8F9E el color que tiene ahora en la VRAM
+C 0x8FA0 sale distinto casi siempre, y se vuelve a escribir todo
+D 0x10BC 0x10F9 textos_de_la_cinta Textos
+D 0x1145 0x1146 valor_del_registro_1 Pantalla encendida, con interrupcion y sprites de 16 por 16
+D 0x114D 0x114F sonidos_que_no_suenan Se apuntan, y nadie los lee
+D 0x129C 0x12EC cifras Del 0 al 9, ocho bytes cada una
+D 0x12EC 0x12F4 dos_puntos El signo
+D 0x12F4 0x13C4 letras De la A a la Z, ocho bytes cada una
+D 0x13C4 0x13CC suelto_13C4 Un signo que no se usa
+D 0x13CC 0x147C cifras_grandes Del 0 al 9 y los dos puntos, de 8 por 16; aqui no se usan
+D 0x147C 0x148C hueco_147C A cero
+D 0x14AF 0x14D5 resto_14AF Trozo sin uso: la copia corrida de la etapa 2
+D 0x1595 0x1597 hueco_1595 A cero
+D 0x1638 0x163C decimas_del_reloj Color y dos cifras; y si los relojes estan en marcha
+D 0x163C 0x1645 reloj_parcial Cuadros, las cinco letras, un 0xFF y los segundos en total
+D 0x1645 0x1646 suelto_1645 Un byte que nadie usa
+D 0x1646 0x164F reloj_total Lo mismo; aqui se cargan los tiempos de las etapas de antes
+D 0x164F 0x1650 hueco_164F A cero
+D 0x16B5 0x16BA suelto_16B5 5 bytes que nadie usa
+D 0x1700 0x1702 var_1700 La semilla del azar
+D 0x17CE 0x17D6 valores_del_vdp Los ocho registros
+D 0x184D 0x185E resto_184D Trozo sin uso: copiar a la VRAM
+D 0x1876 0x1883 resto_1876 Trozo sin uso: apuntar a la VRAM
+D 0x188C 0x1900 resto_188C Trozo sin uso: es del menu, que se cargaba en este mismo sitio
+D 0x1900 0x1980 colores_del_msx El byte de color del MSX para cada uno de los 128 del Spectrum
+D 0x1980 0x199B resto_1980 Trozo sin uso: poner un punto en la pantalla
+D 0x19BE 0x19C4 variables_de_la_barra Que valor ensenia, donde y cuantas casillas
+D 0x1A13 0x1A3B trozos_de_las_barras Cinco, de vacio a lleno
+D 0x1A66 0x1A6E variables_1A66 el ritmo de las pulsaciones; las pulsaciones de estos diez cuadros; el fuego en el cuadro anterior; la cuenta de los diez cuadros
+D 0x1A96 0x1AE0 textos_de_la_pausa Textos
+D 0x1B4A 0x1B4B suelto_1B4A Un byte que nadie usa
+D 0x1C16 0x1C1A variables_1C16 la columna del corredor en la pantalla; la velocidad del corredor
+D 0x1C4D 0x1C4F var_1C4D Cuantas figuras hay apuntadas
+D 0x1C4F 0x1C9F figuras_apuntadas Figura, columna, linea y un byte sin usar
+D 0x1D87 0x1D89 variables_1D87 la cuenta de la caida; que mandos valen, segun las aceras
+D 0x1D89 0x1DD9 letrero_tiempo_parcial 5 por 2 casillas
+D 0x1DD9 0x1E39 letrero_posicion 6 por 2 casillas
+D 0x1E39 0x1E61 letrero_en_blanco Para que parpadeen los demas
+D 0x1E61 0x1E91 letrero_velocidad 6 casillas
+D 0x1E91 0x1F39 colores_del_marcador 7 por 24, del Spectrum
+D 0x1F39 0x20B9 mapa_pequenio_dibujo 4 por 12 casillas
+D 0x216F 0x21B7 tiempos_inventados Ocho: el primero es el de COMPUTER, que se cambia por el del primer rival si llega; los demas, al azar para los jugadores que faltan
+D 0x21B7 0x2227 textos_de_la_tabla Textos
+D 0x22A8 0x22AA hueco_22A8 A cero
+D 0x22AA 0x22E9 textos_para_seguir Textos
+D 0x2345 0x2346 suelto_2345 Un byte que nadie usa
+D 0x23A9 0x23E1 textos_de_quien_corre PRIMER, SEGUNDO, TERCER y CUARTO
+D 0x23E1 0x23EA reloj_a_cero Nueve bytes
+D 0x23EA 0x2417 tiempos_de_la_tabla Los cinco, de nueve bytes
+D 0x253F 0x2F0F recorridos_de_los_rivales Parejas: cuantas vueltas y que mandos; 0xFF, se para
+D 0x2F0F 0x2FFF rivales_al_principio Veinticuatro, de diez bytes; el byte alto de la columna dice si es ciclista, moto o coche
+D 0x2FFF 0x30EF rivales Veinticuatro, de diez bytes
+D 0x31EF 0x324F sprites_del_mapa Tres, de 16 por 16
+D 0x324F 0x325E var_324F La cuenta del parpadeo del mapa
+D 0x3264 0x32B6 resto_3264 Trozo sin uso: lo que tapa a los ciclistas de la etapa 3, con cinco sitios
+D 0x33B9 0x33BD sitio_de_lo_que_tapa Columna y linea en el mapa
+D 0x33BD 0x33D8 resto_33BD Trozo sin uso: chocar con las bolsas de la etapa 1
+D 0x341D 0x341E var_341D La cuenta de la meta
+D 0x3469 0x348B resto_3469 Trozo sin uso: el final de contar la posicion
+D 0x348B 0x4BD3 mapa 745 filas de ocho casillas
+D 0x4BD3 0x5B93 ciclistas_y_motoristas Seis, de 24 por 56 puntos en dos medios pasos: mascara y dibujo
+D 0x5B93 0x6193 motos Dos, de 24 por 64 puntos en dos medios pasos
+D 0x6193 0x6413 coche Dos medios pasos, de 32 por 40 puntos
+D 0x6413 0x64D3 brazo_de_farola_dibujo 32 por 24 puntos
+D 0x64D3 0x6593 punta_de_farola_dibujo 32 por 24 puntos
+D 0x6593 0x6653 rama_izquierda_dibujo 16 por 48 puntos
+D 0x6653 0x6713 rama_derecha_dibujo 16 por 48 puntos
+D 0x6713 0x8BA3 casillas Sesenta y cinco, de 32 por 32 puntos y 4 por 4 colores
+D 0x8E73 0x8E81 sitio_en_el_mapa La columna, la linea y la esquina de la vista, ahora y en la vuelta siguiente
+D 0x8E8E 0x8E8F var_8E8E Si la vista esta hecha
+D 0x8FB9 0x901C resto_8FB9 Lo que habia en la memoria al grabar la cinta

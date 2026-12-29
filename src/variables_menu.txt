@@ -1,0 +1,28 @@
+1000 el mando, 0 teclado y 1 joystick
+1001 la prueba elegida, 0 la etapa completa
+100e los jugadores, menos uno
+1098 el numero de la etapa que se busca
+10aa cuanto mide el segundo bloque de la etapa
+186e la cuenta para que vuelvan los creditos
+1965 el texto del mando
+197c el texto de los jugadores
+19ab el texto de la prueba
+44b8 un byte a cero
+4788 donde se apunta la tecla
+478a la tecla pulsada
+47b6 si la musica ya suena
+4cd3 que voz es
+4cd4 el tempo
+4cd5 la copia de los registros del PSG
+4cdb el periodo del ruido
+4cdc la mezcla de los canales
+4cdd la copia de los volumenes
+4ce0 las fichas de las voces
+4d6a las cuentas del ruido
+4d74 que envolventes se repiten
+4d75 el ruido de base
+4d76 lo que suma su envolvente
+4d77 que voz lleva el ruido
+4d78 por donde seguir en cada voz
+4d7e el transporte de cada voz
+fff0 el numero de etapa que se ha leido
